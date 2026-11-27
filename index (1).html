@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Knowledge System | Konark Sun Temple (कोणार्क सूर्य मंदिर)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ornate: ['Cinzel Decorative', 'Cinzel', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        marathi: ['Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: '#F5EFE6',
+                        cream: '#EDE3D3',
+                        ink: '#17110C',
+                        obsidian: {
+                            800: '#211811',
+                            900: '#17110C',
+                            950: '#0E0A07',
+                        },
+                        kalinga: {
+                            gold: '#D49A3A',
+                            radiant: '#F2C76E',
+                            copper: '#B85D38',
+                            crimson: '#9E3B24',
+                            sand: '#E6D8C3',
+                            stone: '#B8A68E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            animation: none !important;
+        }
+
+        html {
+            scroll-padding-top: 112px;
+        }
+
+        body {
+            background-color: #0E0A07;
+            color: #F5EFE6;
+            overflow-x: hidden;
+        }
+
+        /* Carved Basalt & Sandstone Grain Overlay */
+        .stone-texture {
+            background-image:
+                radial-gradient(rgba(212, 154, 58, 0.06) 1px, transparent 0),
+                radial-gradient(rgba(184, 93, 56, 0.05) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* Museum Plaque Card Styling */
+        .museum-card {
+            background: linear-gradient(180deg, #1A130E 0%, #130D09 100%);
+            border: 1px solid rgba(212, 154, 58, 0.34);
+            box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(242, 199, 110, 0.14);
+        }
+
+        /* Iconic Gilded Corner Bracket Frame for Photographs */
+        .iconic-photo-frame {
+            position: relative;
+            background: linear-gradient(165deg, #17100B 0%, #0E0A07 100%);
+            border: 1px solid rgba(212, 154, 58, 0.58);
+            box-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.92), inset 0 0 0 1px rgba(242, 199, 110, 0.18);
+        }
+        .iconic-photo-frame::before,
+        .iconic-photo-frame::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-color: #F2C76E;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .iconic-photo-frame::before {
+            top: 8px;
+            left: 8px;
+            border-top: 2px solid #F2C76E;
+            border-left: 2px solid #F2C76E;
+        }
+        .iconic-photo-frame::after {
+            bottom: 8px;
+            right: 8px;
+            border-bottom: 2px solid #F2C76E;
+            border-right: 2px solid #F2C76E;
+        }
+        .bracket-tr,
+        .bracket-bl {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .bracket-tr {
+            top: 8px;
+            right: 8px;
+            border-top: 2px solid #F2C76E;
+            border-right: 2px solid #F2C76E;
+        }
+        .bracket-bl {
+            bottom: 8px;
+            left: 8px;
+            border-bottom: 2px solid #F2C76E;
+            border-left: 2px solid #F2C76E;
+        }
+
+        /* Gold Hairline Divider */
+        .gold-hairline {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 154, 58, 0.75), rgba(242, 199, 110, 1), rgba(212, 154, 58, 0.75), transparent);
+        }
+
+        /* Language Mode Filtering (Mix / English / Marathi) */
+        body.mode-en .lang-mr { display: none !important; }
+        body.mode-mr .lang-en { display: none !important; }
+
+        /* Custom Sundial Range Slider */
+        input[type=range].sundial-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type=range].sundial-range::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #B85D38 0%, #F2C76E 50%, #9E3B24 100%);
+            border: 1px solid rgba(242, 199, 110, 0.45);
+        }
+        input[type=range].sundial-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #F2C76E;
+            border: 3px solid #0E0A07;
+            margin-top: -8px;
+            box-shadow: 0 0 14px rgba(242, 199, 110, 0.85);
+        }
+
+        /* Hide horizontal scrollbar on mobile nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans antialiased stone-texture selection:bg-kalinga-crimson selection:text-white mode-mix">
+
+    <!-- STICKY GLASSMORPHIC EXHIBITION HEADER -->
+    <header id="topHeader" class="sticky top-0 z-50 bg-obsidian-950/95 backdrop-blur-md text-parchment border-b border-kalinga-gold/35 shadow-2xl">
+        <!-- Top Prominent Institutional Emblem Bar: "Indian knowledge system" -->
+        <div class="bg-gradient-to-r from-obsidian-950 via-obsidian-900 to-obsidian-950 border-b border-kalinga-gold/25">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                <!-- Prominent Golden Emblem Badge -->
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-gradient-to-r from-kalinga-gold/20 via-kalinga-radiant/15 to-kalinga-gold/20 border border-kalinga-radiant/50 shadow-[0_0_20px_rgba(217,155,38,0.2)]">
+                    <svg class="w-5 h-5 text-kalinga-radiant shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="16" cy="16" r="13"/>
+                        <circle cx="16" cy="16" r="4"/>
+                        <path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8L6.8 25.2"/>
+                    </svg>
+                    <span class="font-display font-extrabold tracking-[0.22em] uppercase text-xs sm:text-sm md:text-base text-kalinga-radiant">
+                        Indian knowledge system
+                    </span>
+                </div>
+
+                <!-- Live Language Switcher Pill Bar: Mix (EN + मराठी) / English / मराठी -->
+                <div class="flex items-center gap-2">
+                    <span class="hidden lg:inline text-xs font-marathi text-kalinga-stone mr-1">भारतीय स्थापत्य आणि वारसा</span>
+                    <div class="inline-flex rounded-full bg-obsidian-900 p-0.5 border border-kalinga-gold/35 text-[11px] sm:text-xs font-semibold" role="group" aria-label="Language Mode">
+                        <button type="button" data-lang="mix" id="lang-mix" class="lang-switch-btn px-3.5 py-1 rounded-full bg-kalinga-gold text-obsidian-950 font-bold cursor-pointer">
+                            Mix (EN + मराठी)
+                        </button>
+                        <button type="button" data-lang="en" id="lang-en" class="lang-switch-btn px-3.5 py-1 rounded-full text-kalinga-sand hover:text-white cursor-pointer">
+                            English
+                        </button>
+                        <button type="button" data-lang="mr" id="lang-mr" class="lang-switch-btn px-3.5 py-1 rounded-full font-marathi text-kalinga-sand hover:text-white cursor-pointer">
+                            मराठी
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secondary Section Navigation -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+            <a href="#overview" data-scroll-target="overview" class="nav-jump-link flex items-center gap-2.5 shrink-0 group">
+                <span class="font-ornate font-bold text-base sm:text-lg text-white tracking-wider group-hover:text-kalinga-radiant">
+                    KONARK
+                </span>
+                <span class="text-kalinga-gold/60">|</span>
+                <span class="font-marathi font-semibold text-sm sm:text-base text-kalinga-radiant">कोणार्क सूर्य मंदिर</span>
+            </a>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinksContainer" class="md:hidden px-3 py-1.5 rounded-lg bg-obsidian-900 border border-kalinga-gold/40 text-kalinga-radiant text-xs font-bold cursor-pointer">
+                ☰ Menu
+            </button>
+
+            <div id="navLinksContainer" class="hidden md:flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-kalinga-sand whitespace-nowrap overflow-x-auto no-scrollbar">
+                <a href="#intro" data-scroll-target="intro" class="nav-jump-link hover:text-kalinga-radiant">
+                    <span class="lang-en">Geography</span><span class="lang-mr font-marathi"><span class="lang-en"> / </span>भूगोल</span>
+                </a>
+                <a href="#history" data-scroll-target="history" class="nav-jump-link hover:text-kalinga-radiant">
+                    <span class="lang-en">History</span><span class="lang-mr font-marathi"><span class="lang-en"> / </span>इतिहास</span>
+                </a>
+                <a href="#architecture" data-scroll-target="architecture" class="nav-jump-link hover:text-kalinga-radiant">
+                    <span class="lang-en">Architecture</span><span class="lang-mr font-marathi"><span class="lang-en"> / </span>वास्तुकला</span>
+                </a>
+                <a href="#sundial" data-scroll-target="sundial" class="nav-jump-link hover:text-kalinga-radiant">
+                    <span class="lang-en">Sundial</span><span class="lang-mr font-marathi"><span class="lang-en"> / </span>सूर्यघड्याळ</span>
+                </a>
+                <a href="#sculptures" data-scroll-target="sculptures" class="nav-jump-link hover:text-kalinga-radiant">
+                    <span class="lang-en">Sculptures</span><span class="lang-mr font-marathi"><span class="lang-en"> / </span>शिल्पकला</span>
+                </a>
+                <a href="#conservation" data-scroll-target="conservation" class="nav-jump-link hover:text-kalinga-radiant">
+                    <span class="lang-en">Conservation</span><span class="lang-mr font-marathi"><span class="lang-en"> / </span>संवर्धन</span>
+                </a>
+                <a href="#culture" data-scroll-target="culture" class="nav-jump-link hover:text-kalinga-radiant">
+                    <span class="lang-en">Culture</span><span class="lang-mr font-marathi"><span class="lang-en"> / </span>संस्कृती</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileNavDrawer" class="hidden md:hidden px-4 pb-3 pt-1 border-t border-kalinga-gold/25 bg-obsidian-950 grid grid-cols-2 gap-2 text-xs font-medium text-kalinga-sand">
+            <a href="#intro" data-scroll-target="intro" class="nav-jump-link p-2 rounded-lg bg-obsidian-900 hover:text-kalinga-radiant">Geography / भूगोल</a>
+            <a href="#history" data-scroll-target="history" class="nav-jump-link p-2 rounded-lg bg-obsidian-900 hover:text-kalinga-radiant">History / इतिहास</a>
+            <a href="#architecture" data-scroll-target="architecture" class="nav-jump-link p-2 rounded-lg bg-obsidian-900 hover:text-kalinga-radiant">Architecture / वास्तुकला</a>
+            <a href="#sundial" data-scroll-target="sundial" class="nav-jump-link p-2 rounded-lg bg-obsidian-900 hover:text-kalinga-radiant">Sundial / सूर्यघड्याळ</a>
+            <a href="#sculptures" data-scroll-target="sculptures" class="nav-jump-link p-2 rounded-lg bg-obsidian-900 hover:text-kalinga-radiant">Sculptures / शिल्पकला</a>
+            <a href="#conservation" data-scroll-target="conservation" class="nav-jump-link p-2 rounded-lg bg-obsidian-900 hover:text-kalinga-radiant">Conservation / संवर्धन</a>
+            <a href="#culture" data-scroll-target="culture" class="nav-jump-link p-2 rounded-lg bg-obsidian-900 hover:text-kalinga-radiant col-span-2">Culture / संस्कृती</a>
+        </div>
+    </header>
+
+    <!-- HERO EXHIBITION SECTION -->
+    <section id="overview" class="relative overflow-hidden bg-gradient-to-b from-obsidian-950 via-obsidian-900 to-obsidian-950 pt-12 pb-20 sm:pt-16 sm:pb-24">
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-28 right-1/4 w-[680px] h-[680px] rounded-full bg-gradient-to-tr from-kalinga-crimson/25 via-kalinga-gold/20 to-transparent blur-3xl"></div>
+            <div class="absolute top-24 -left-24 w-[420px] h-[420px] rounded-full bg-kalinga-copper/15 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Left Editorial Plaque -->
+                <div class="lg:col-span-6 text-parchment">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-kalinga-gold/15 border border-kalinga-radiant/40 text-kalinga-radiant text-xs font-semibold tracking-wider uppercase mb-5">
+                        <span class="lang-en">UNESCO World Heritage (1984)</span>
+                        <span class="lang-mr font-marathi">युनेस्को जागतिक वारसा स्थळ (१९८४)</span>
+                        <span>•</span>
+                        <span>ASI N-OR-63</span>
+                    </div>
+
+                    <h1 class="leading-tight">
+                        <span class="lang-mr block font-marathi text-3xl sm:text-5xl lg:text-6xl font-extrabold text-kalinga-radiant drop-shadow">
+                            कोणार्क सूर्य मंदिर
+                        </span>
+                        <span class="lang-en block font-ornate text-3xl sm:text-5xl lg:text-[3.4rem] font-black tracking-wide text-white mt-1.5">
+                            Konark Sun Temple
+                        </span>
+                    </h1>
+
+                    <p class="lang-en mt-5 text-base sm:text-lg text-kalinga-sand leading-relaxed max-w-2xl">
+                        A monumental 13th-century Kalinga masterpiece on the Bay of Bengal coast—sculpted as a colossal stone chariot for <strong class="text-kalinga-radiant">Surya Dev (the Sun God)</strong>, pulled by seven galloping horses across twenty-four precision astronomical sundial wheels.
+                    </p>
+                    <p class="lang-mr mt-3 font-marathi text-base sm:text-lg text-kalinga-stone leading-relaxed max-w-2xl">
+                        बंगालच्या उपसागराच्या किनाऱ्यावर वसलेले १३ व्या शतकातील कलिंग स्थापत्यकलेचे अद्वितीय उदाहरण — भगवान सूर्यदेवासाठी सात अश्व आणि २४ अचूक खगोलशास्त्रीय सूर्यघड्याळाच्या चाकांसह भव्य दगडी रथाच्या आकारात साकारलेले जागतिक वारसा मंदिर.
+                    </p>
+
+                    <!-- Action Jump Buttons -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3.5">
+                        <a href="#sundial" data-scroll-target="sundial" class="nav-jump-link px-5 py-3 rounded-xl bg-gradient-to-r from-kalinga-gold to-kalinga-copper text-obsidian-950 font-bold text-sm shadow-lg inline-flex items-center gap-2 cursor-pointer">
+                            <span class="lang-en">Explore 24-Wheel Sundial</span>
+                            <span class="lang-mr font-marathi"><span class="lang-en">• </span>२४ चाकांचे सूर्यघड्याळ पहा</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#architecture" data-scroll-target="architecture" class="nav-jump-link px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-kalinga-radiant/40 font-semibold text-sm backdrop-blur inline-flex items-center gap-2 cursor-pointer">
+                            <span class="lang-en">Eastern Axial Elevation</span>
+                            <span class="lang-mr font-marathi"><span class="lang-en">• </span>पूर्व-पश्चिम अक्षीय रचना</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Museum-Grade Real Photograph of Konark Sun Temple -->
+                <div class="lg:col-span-6">
+                    <figure class="iconic-photo-frame rounded-3xl p-4 sm:p-5">
+                        <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-kalinga-radiant font-semibold mb-3 px-2">
+                            <span>Arkakshetra • १२५० इ.स.</span>
+                            <span class="font-marathi">जगमोहन व सूर्य-रथ</span>
+                        </div>
+
+                        <div class="relative overflow-hidden rounded-2xl border border-kalinga-gold/40 bg-obsidian-900 aspect-[16/10]">
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg"
+                                data-fallback-svg="temple"
+                                alt="Konark Sun Temple Jagamohana and Eastern Chariot Facade, Odisha"
+                                class="fallback-img w-full h-full object-cover object-center"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-transparent pointer-events-none"></div>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-xs text-parchment">
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian-950/90 border border-kalinga-gold/50 font-semibold text-kalinga-radiant">
+                                    Jagamohana (Pidha Deula) • ~39m
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian-950/90 border border-kalinga-gold/35 text-kalinga-sand font-marathi">
+                                    19°53'15"N, 86°05'41"E • ओडिशा
+                                </span>
+                            </div>
+                        </div>
+
+                        <figcaption class="mt-3 px-1 text-xs text-kalinga-sand leading-relaxed">
+                            <span class="lang-en">Iconic archival view of the 13th-century Konark Sun Temple complex, showcasing the surviving tiered Pidha Deula (Jagamohana) resting upon the carved stone chariot plinth.</span>
+                            <span class="lang-mr block font-marathi text-kalinga-stone mt-1">१३ व्या शतकातील कोणार्क सूर्य मंदिराचे प्रत्यक्ष छायाचित्र — कोरीव दगडी रथाच्या चबुतऱ्यावर उभी असलेली भव्य पीढ देउल (जगमोहन) वास्तू.</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- FOUR KEY HERITAGE METRIC BADGES -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="museum-card rounded-2xl p-5 border-t-4 border-t-kalinga-gold">
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-kalinga-radiant">
+                        <span class="lang-en">Location &amp; State</span> <span class="lang-mr font-marathi">• स्थान व राज्य</span>
+                    </div>
+                    <div class="mt-1.5 font-display font-bold text-lg text-white">
+                        <span class="lang-en">Konark, Puri, Odisha</span>
+                    </div>
+                    <div class="lang-mr font-marathi font-bold text-base text-kalinga-radiant mt-0.5">कोणार्क, पुरी जिल्हा, ओडिशा</div>
+                    <p class="lang-en mt-2 text-xs text-kalinga-sand leading-relaxed">
+                        Bay of Bengal coast; 35 km NE of Puri &amp; 65 km SE of Bhubaneswar.
+                    </p>
+                    <p class="lang-mr font-marathi mt-1 text-xs text-kalinga-stone leading-relaxed">
+                        बंगालच्या उपसागराच्या किनाऱ्यावर; पुरीपासून ३५ किमी ईशान्येस आणि भुवनेश्वरपासून ६५ किमी आग्नेयेस.
+                    </p>
+                </div>
+
+                <div class="museum-card rounded-2xl p-5 border-t-4 border-t-kalinga-copper">
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-kalinga-radiant">
+                        <span class="lang-en">Patron &amp; Era</span> <span class="lang-mr font-marathi">• निर्माता आणि काळ</span>
+                    </div>
+                    <div class="mt-1.5 font-display font-bold text-lg text-white">
+                        <span class="lang-en">Narasimhadeva I (c. 1250 CE)</span>
+                    </div>
+                    <div class="lang-mr font-marathi font-bold text-base text-kalinga-radiant mt-0.5">नरसिंहदेव प्रथम (सुमारे १२५० इ.स.)</div>
+                    <p class="lang-en mt-2 text-xs text-kalinga-sand leading-relaxed">
+                        Eastern Ganga Dynasty (1238–1264 CE); supervised by Minister Siva Samantaray Mahapatra.
+                    </p>
+                    <p class="lang-mr font-marathi mt-1 text-xs text-kalinga-stone leading-relaxed">
+                        पूर्व गंग वंश (शासनकाळ: १२३८–१२६४ इ.स.); प्रमुख मंत्री शिव सामंतराय महापात्र यांच्या देखरेखीखाली निर्मित.
+                    </p>
+                </div>
+
+                <div class="museum-card rounded-2xl p-5 border-t-4 border-t-kalinga-crimson">
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-kalinga-radiant">
+                        <span class="lang-en">World Heritage Status</span> <span class="lang-mr font-marathi">• जागतिक वारसा दर्जा</span>
+                    </div>
+                    <div class="mt-1.5 font-display font-bold text-lg text-white">
+                        <span class="lang-en">UNESCO List (1984 CE)</span>
+                    </div>
+                    <div class="lang-mr font-marathi font-bold text-base text-kalinga-radiant mt-0.5">युनेस्को जागतिक वारसा यादी (१९८४)</div>
+                    <p class="lang-en mt-2 text-xs text-kalinga-sand leading-relaxed">
+                        Cultural Criteria (i), (iii) &amp; (vi); Nomination No. 246; ASI Monument Ref N-OR-63.
+                    </p>
+                    <p class="lang-mr font-marathi mt-1 text-xs text-kalinga-stone leading-relaxed">
+                        सांस्कृतिक निकष (i), (iii) आणि (vi); नामांकन क्रमांक २४६; भारतीय पुरातत्व सर्वेक्षण (ASI) संरक्षित.
+                    </p>
+                </div>
+
+                <div class="museum-card rounded-2xl p-5 border-t-4 border-t-kalinga-radiant">
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-kalinga-radiant">
+                        <span class="lang-en">Protected Precinct</span> <span class="lang-mr font-marathi">• संरक्षित क्षेत्रफळ</span>
+                    </div>
+                    <div class="mt-1.5 font-display font-bold text-lg text-white">
+                        <span class="lang-en">10.62 Hectares (26.2 Acres)</span>
+                    </div>
+                    <div class="lang-mr font-marathi font-bold text-base text-kalinga-radiant mt-0.5">१०.६२ हेक्टर (२६.२ एकर)</div>
+                    <p class="lang-en mt-2 text-xs text-kalinga-sand leading-relaxed">
+                        19°53′15″N, 86°5′41″E • Kalinga sub-style of Nagara architecture, Pancharatha plan.
+                    </p>
+                    <p class="lang-mr font-marathi mt-1 text-xs text-kalinga-stone leading-relaxed">
+                        कलिंग वास्तुकला (नागर शैलीची ओडिशा उपशैली), पंचरथ योजना आणि सूर्य-रथ स्वरूप.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: परिचय, नामकरण आणि भौगोलिक स्थान -->
+    <section id="intro" class="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-kalinga-radiant">
+                Section 01 • <span class="font-marathi">परिचय, नामकरण आणि भौगोलिक स्थान</span>
+            </span>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">
+                <span class="lang-en">Sacred Etymology &amp; Odisha's Golden Triangle</span>
+                <span class="lang-mr block font-marathi text-2xl sm:text-3xl text-kalinga-radiant mt-1">
+                    संस्कृत नामकरण, अर्कक्षेत्र आणि ओडिशाचा सुवर्ण त्रिकोण
+                </span>
+            </h2>
+            <div class="gold-hairline w-48 mt-4"></div>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="museum-card rounded-3xl p-6 sm:p-8">
+                    <div class="text-xs font-bold uppercase tracking-wider text-kalinga-radiant mb-3">
+                        <span class="lang-en">Sanskrit Etymology</span> <span class="lang-mr font-marathi">• संस्कृत व्युत्पत्ती</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center">
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-kalinga-gold/40">
+                            <div class="font-marathi text-2xl font-bold text-kalinga-copper">कोण (Kona)</div>
+                            <div class="lang-en text-xs font-semibold text-kalinga-sand mt-1">Corner / Direction</div>
+                            <div class="lang-mr font-marathi text-xs text-kalinga-stone mt-0.5">कोपरा किंवा दिशा</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-kalinga-gold/40">
+                            <div class="font-marathi text-2xl font-bold text-kalinga-gold">+ अर्क (Arka)</div>
+                            <div class="lang-en text-xs font-semibold text-kalinga-sand mt-1">The Sun (Surya)</div>
+                            <div class="lang-mr font-marathi text-xs text-kalinga-stone mt-0.5">सूर्यदेव</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-kalinga-gold/25 to-obsidian-950 text-parchment border border-kalinga-radiant">
+                            <div class="font-marathi text-2xl font-bold text-kalinga-radiant">= कोणार्क (Konark)</div>
+                            <div class="lang-en text-xs font-semibold text-kalinga-sand mt-1">Arkakshetra • Surya Devalaya</div>
+                            <div class="lang-mr font-marathi text-xs text-kalinga-stone mt-0.5">अर्कक्षेत्र आणि सूर्य देवालय</div>
+                        </div>
+                    </div>
+                    <p class="lang-en mt-4 text-sm sm:text-base text-kalinga-sand leading-relaxed">
+                        Dedicated to <strong class="text-kalinga-radiant">Surya Dev</strong> on the Bay of Bengal shore, ancient texts also revere the site as <strong class="text-white">Arkakshetra</strong> and <strong class="text-white">Surya Devalaya</strong>. Together with Puri's Jagannath Temple (35 km SW) and Bhubaneswar's Lingaraj Temple (65 km NW), it forms Odisha's famed <strong class="text-kalinga-radiant">Golden Triangle</strong>.
+                    </p>
+                    <p class="lang-mr mt-3 font-marathi text-sm sm:text-base text-kalinga-stone leading-relaxed">
+                        ओडिशाच्या पुरी जिल्ह्यात बंगालच्या उपसागराच्या किनाऱ्यावर वसलेले हे मंदिर १३ व्या शतकातील भारतीय मंदिर स्थापत्यकलेचे अद्वितीय उदाहरण आहे. प्राचीन ग्रंथांमध्ये याचा उल्लेख <strong class="text-kalinga-radiant">'अर्कक्षेत्र'</strong> आणि <strong class="text-kalinga-radiant">'सूर्य देवालय'</strong> असाही आढळतो. पुरीचे जगन्नाथ मंदिर आणि भुवनेश्वरचे लिंगराज मंदिर यांच्यासोबत मिळून हे ओडिशाचा प्रसिद्ध <strong class="text-white">'सुवर्ण त्रिकोण' (Golden Triangle)</strong> तयार करते.
+                    </p>
+                </div>
+
+                <!-- Key Facts & Specifications Table -->
+                <div class="museum-card rounded-3xl overflow-hidden">
+                    <div class="px-6 py-4 bg-obsidian-950 text-parchment border-b border-kalinga-gold/30 flex items-center justify-between">
+                        <h3 class="font-display font-bold text-base sm:text-lg text-kalinga-radiant">
+                            <span class="lang-en">Architectural &amp; Heritage Specifications</span>
+                        </h3>
+                        <span class="font-marathi font-semibold text-xs sm:text-sm text-kalinga-stone">प्रमुख पैलू आणि तपशील</span>
+                    </div>
+                    <div class="divide-y divide-kalinga-gold/20 text-xs sm:text-sm">
+                        <div class="grid grid-cols-12 px-6 py-3.5 bg-white/[0.02] gap-2">
+                            <div class="col-span-5 font-bold text-white">
+                                <span class="lang-en">Coordinates &amp; Area</span>
+                                <span class="lang-mr block font-marathi text-kalinga-radiant font-semibold">भौगोलिक निर्देशांक व क्षेत्रफळ</span>
+                            </div>
+                            <div class="col-span-7 text-kalinga-sand">
+                                <span class="lang-en">19°53′15″N, 86°5′41″E • <strong class="text-white">10.62 Hectares (26.2 Acres)</strong></span>
+                                <span class="lang-mr block font-marathi text-kalinga-stone">१९°५३′१५″ उ., ८६°५′४१″ पू.; एकूण संरक्षित क्षेत्रफळ <strong class="text-white">१०.६२ हेक्टर (२६.२ एकर)</strong></span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 px-6 py-3.5 gap-2">
+                            <div class="col-span-5 font-bold text-white">
+                                <span class="lang-en">Construction &amp; Dynasty</span>
+                                <span class="lang-mr block font-marathi text-kalinga-radiant font-semibold">निर्मिती काळ व राजवंश</span>
+                            </div>
+                            <div class="col-span-7 text-kalinga-sand">
+                                <span class="lang-en">c. <strong class="text-white">1250 CE</strong>, Eastern Ganga Emperor <strong class="text-white">Narasimhadeva I</strong> (1238–1264 CE)</span>
+                                <span class="lang-mr block font-marathi text-kalinga-stone">सुमारे <strong class="text-white">१२५० इ.स.</strong>, पूर्व गंग वंशाचे सम्राट <strong class="text-white">नरसिंहदेव प्रथम</strong> (शासनकाळ: १२३८–१२६४ इ.स.)</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 px-6 py-3.5 bg-white/[0.02] gap-2">
+                            <div class="col-span-5 font-bold text-white">
+                                <span class="lang-en">Architectural Style</span>
+                                <span class="lang-mr block font-marathi text-kalinga-radiant font-semibold">वास्तुकला शैली</span>
+                            </div>
+                            <div class="col-span-7 text-kalinga-sand">
+                                <span class="lang-en"><strong class="text-white">Kalinga Architecture</strong> (Odisha Nagara sub-style), Pancharatha Plan, Surya-Chariot Form</span>
+                                <span class="lang-mr block font-marathi text-kalinga-stone"><strong class="text-white">कलिंग वास्तुकला</strong> (नागर शैलीची ओडिशा उपशैली), पंचरथ योजना, सूर्य-रथ स्वरूप</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 px-6 py-3.5 gap-2">
+                            <div class="col-span-5 font-bold text-white">
+                                <span class="lang-en">UNESCO Criteria</span>
+                                <span class="lang-mr block font-marathi text-kalinga-radiant font-semibold">युनेस्को निवड निकष</span>
+                            </div>
+                            <div class="col-span-7 text-kalinga-sand">
+                                <span class="lang-en">Cultural Criteria <strong class="text-white">(i), (iii) and (vi)</strong>; Nomination No. <strong class="text-white">246</strong> (1984 CE)</span>
+                                <span class="lang-mr block font-marathi text-kalinga-stone">सांस्कृतिक निकष <strong class="text-white">(i), (iii) आणि (vi)</strong>; नामांकन क्रमांक <strong class="text-white">२४६</strong> (१९८४ इ.स.)</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 px-6 py-3.5 bg-white/[0.02] gap-2">
+                            <div class="col-span-5 font-bold text-white">
+                                <span class="lang-en">Custodian Institution</span>
+                                <span class="lang-mr block font-marathi text-kalinga-radiant font-semibold">मुख्य संरक्षक संस्था</span>
+                            </div>
+                            <div class="col-span-7 text-kalinga-sand">
+                                <span class="lang-en"><strong class="text-white">Archaeological Survey of India (ASI)</strong>, Monument of National Importance (Ref: <strong class="text-white">N-OR-63</strong>)</span>
+                                <span class="lang-mr block font-marathi text-kalinga-stone"><strong class="text-white">भारतीय पुरातत्व सर्वेक्षण (ASI)</strong>, राष्ट्रीय महत्त्वाचे स्मारक (संदर्भ: <strong class="text-white">N-OR-63</strong>)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 5 Cols: Interactive Odisha Golden Triangle Diagram + Node Buttons -->
+            <div class="lg:col-span-5">
+                <div class="rounded-3xl bg-obsidian-900 text-parchment p-6 sm:p-8 border border-kalinga-gold/40 shadow-2xl">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-kalinga-radiant">Odisha's Golden Triangle</span>
+                        <span class="font-marathi text-xs text-kalinga-stone">सुवर्ण त्रिकोण</span>
+                    </div>
+                    <h3 class="mt-2 font-display text-xl font-bold text-white">
+                        <span class="lang-en">Sacred Coastal Triad of Kalinga</span>
+                        <span class="lang-mr block font-marathi text-base text-kalinga-radiant mt-0.5">कलिंग प्रदेशातील पवित्र सुवर्ण त्रिकोण</span>
+                    </h3>
+
+                    <!-- Accessible Button Pills for the 3 Cities -->
+                    <div class="mt-4 grid grid-cols-3 gap-2">
+                        <button type="button" data-triangle="konark" id="tri-btn-konark" class="triangle-btn px-2.5 py-2 rounded-xl bg-kalinga-gold text-obsidian-950 font-bold text-xs border border-kalinga-radiant cursor-pointer">
+                            Konark <span class="block font-marathi text-[10px] font-normal">कोणार्क</span>
+                        </button>
+                        <button type="button" data-triangle="puri" id="tri-btn-puri" class="triangle-btn px-2.5 py-2 rounded-xl bg-obsidian-950 text-kalinga-sand font-bold text-xs border border-kalinga-gold/35 cursor-pointer">
+                            Puri <span class="block font-marathi text-[10px] font-normal text-kalinga-stone">पुरी</span>
+                        </button>
+                        <button type="button" data-triangle="bhubaneswar" id="tri-btn-bhubaneswar" class="triangle-btn px-2.5 py-2 rounded-xl bg-obsidian-950 text-kalinga-sand font-bold text-xs border border-kalinga-gold/35 cursor-pointer">
+                            Bhubaneswar <span class="block font-marathi text-[10px] font-normal text-kalinga-stone">भुवनेश्वर</span>
+                        </button>
+                    </div>
+
+                    <svg viewBox="0 0 360 270" class="w-full h-auto my-4" role="img" aria-label="Interactive Golden Triangle diagram connecting Konark, Puri, and Bhubaneswar">
+                        <path d="M40 245 Q160 215 330 150 L345 260 L40 260 Z" fill="#1E3A4C" opacity="0.55"/>
+                        <text x="235" y="237" fill="#7DD3FC" font-size="9.5" font-family="Noto Sans Devanagari, Cinzel, serif" opacity="0.85">बंगालचा उपसागर / BAY OF BENGAL</text>
+
+                        <polygon points="105,60 135,210 265,170" fill="rgba(212, 154, 58, 0.14)" stroke="#F2C76E" stroke-width="2" stroke-dasharray="5 3"/>
+
+                        <rect x="200" y="97" width="72" height="18" rx="4" fill="#0E0A07" stroke="#D49A3A" stroke-width="0.8"/>
+                        <text x="236" y="109" text-anchor="middle" fill="#F2C76E" font-size="9" font-weight="bold">~65 किमी SE</text>
+
+                        <rect x="170" y="193" width="72" height="18" rx="4" fill="#0E0A07" stroke="#D49A3A" stroke-width="0.8"/>
+                        <text x="206" y="205" text-anchor="middle" fill="#F2C76E" font-size="9" font-weight="bold">~35 किमी NE</text>
+
+                        <g class="triangle-svg-node cursor-pointer" data-triangle="bhubaneswar">
+                            <circle id="tri-ring-bhubaneswar" cx="105" cy="60" r="16" fill="#B85D38" opacity="0"/>
+                            <circle cx="105" cy="60" r="11" fill="#B85D38" stroke="#FFFBEB" stroke-width="2"/>
+                            <text x="122" y="57" fill="#FFFFFF" font-size="11" font-weight="bold">भुवनेश्वर / Bhubaneswar</text>
+                            <text x="122" y="70" fill="#E6D8C3" font-size="9">लिंगराज मंदिर (Lingaraj)</text>
+                        </g>
+
+                        <g class="triangle-svg-node cursor-pointer" data-triangle="puri">
+                            <circle id="tri-ring-puri" cx="135" cy="210" r="16" fill="#9E3B24" opacity="0"/>
+                            <circle cx="135" cy="210" r="11" fill="#9E3B24" stroke="#FFFBEB" stroke-width="2"/>
+                            <text x="35" y="207" fill="#FFFFFF" font-size="11" font-weight="bold">पुरी / Puri</text>
+                            <text x="25" y="220" fill="#E6D8C3" font-size="9">जगन्नाथ मंदिर (Jagannath)</text>
+                        </g>
+
+                        <g class="triangle-svg-node cursor-pointer" data-triangle="konark">
+                            <circle id="tri-ring-konark" cx="265" cy="170" r="17" fill="#D49A3A" opacity="0.45"/>
+                            <circle cx="265" cy="170" r="11" fill="#F2C76E" stroke="#0E0A07" stroke-width="2"/>
+                            <text x="232" y="145" fill="#F2C76E" font-size="11.5" font-weight="bold">कोणार्क / KONARK</text>
+                            <text x="232" y="157" fill="#FFFBEB" font-size="9">सूर्य मंदिर (Sun Temple)</text>
+                        </g>
+                    </svg>
+
+                    <div id="triangleInfoBox" class="p-4 rounded-2xl bg-white/5 border border-kalinga-gold/30 text-xs sm:text-sm text-kalinga-sand leading-relaxed"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ऐतिहासिक पार्श्वभूमी, निर्मिती आणि 'ब्लॅक पॅगोडा' -->
+    <section id="history" class="py-16 sm:py-22 bg-obsidian-900/75 border-y border-kalinga-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-kalinga-radiant">
+                    Section 02 • <span class="font-marathi">ऐतिहासिक पार्श्वभूमी, निर्मिती आणि 'ब्लॅक पॅगोडा'</span>
+                </span>
+                <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">
+                    <span class="lang-en">Royal Patronage, Dharmapada's Sacrifice &amp; The 'Black Pagoda'</span>
+                    <span class="lang-mr block font-marathi text-2xl sm:text-3xl text-kalinga-radiant mt-1">
+                        नरसिंहदेव प्रथम, बिसु महाराणा आणि 'ब्लॅक पॅगोडा'चा इतिहास
+                    </span>
+                </h2>
+                <div class="gold-hairline w-48 mt-4"></div>
+            </div>
+
+            <div class="mt-10 grid lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="museum-card rounded-3xl p-6 sm:p-8">
+                        <h3 class="font-display text-xl font-bold text-white flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-kalinga-gold/20 text-kalinga-radiant flex items-center justify-center font-bold">👑</span>
+                            <span>
+                                <span class="lang-en">Imperial Construction &amp; Architectural Leadership</span>
+                                <span class="lang-mr block font-marathi text-base text-kalinga-radiant">शाही निर्मिती आणि स्थापत्य नेतृत्व</span>
+                            </span>
+                        </h3>
+                        <p class="lang-en mt-3 text-sm sm:text-base text-kalinga-sand leading-relaxed">
+                            According to historical inscriptions and ancient palm-leaf manuscripts, the temple was commissioned around <strong class="text-white">1250 CE</strong> by the illustrious Eastern Ganga Emperor <strong class="text-kalinga-radiant">Narasimhadeva I</strong>. Execution of the project was overseen by his chief minister and royal architect <strong class="text-white">Siva Samantaray Mahapatra</strong>.
+                        </p>
+                        <p class="lang-mr mt-3 font-marathi text-sm sm:text-base text-kalinga-stone leading-relaxed">
+                            ऐतिहासिक शिलालेख आणि प्राचीन ताडपत्र हस्तलिखितांनुसार, या भव्य मंदिराची निर्मिती पूर्व गंग वंशाचे पराक्रमी सम्राट <strong class="text-kalinga-radiant">नरसिंहदेव प्रथम</strong> यांनी सुमारे <strong class="text-white">१२५० इ.स.</strong> मध्ये केली. या बांधकामाची देखरेख त्यांचे प्रमुख मंत्री आणि मुख्य वास्तुविशारद <strong class="text-white">शिव सामंतराय महापात्र</strong> यांनी केली.
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="museum-card rounded-2xl p-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">
+                                <span class="lang-en">Epigraphic &amp; Literary Records</span> <span class="lang-mr font-marathi">• प्राचीन अभिलेख</span>
+                            </span>
+                            <h4 class="mt-1.5 font-display font-bold text-lg text-white">
+                                <span class="lang-en">1384 CE Copperplate &amp; Ain-i-Akbari</span>
+                                <span class="lang-mr block font-marathi text-base text-kalinga-radiant">१३८४ इ.स. केंदुली ताम्रपट व आइन-ए-अकबरी</span>
+                            </h4>
+                            <p class="lang-en mt-2 text-xs sm:text-sm text-kalinga-sand leading-relaxed">
+                                The <strong class="text-white">1384 CE Kenduli copperplate</strong> and Abul Fazl's 16th-century chronicle <strong class="text-white"><em>Ain-i-Akbari</em></strong> bear witness to the temple's towering grandeur and active ritual worship.
+                            </p>
+                            <p class="lang-mr mt-2 font-marathi text-xs sm:text-sm text-kalinga-stone leading-relaxed">
+                                <strong class="text-white">१३८४ इ.स. चा केंदुली ताम्रपट</strong> आणि १६ व्या शतकात अबुल फजल यांनी रचलेला <strong class="text-white">'आइन-ए-अकबरी'</strong> हा ग्रंथ या मंदिराची भव्यता आणि सक्रिय पूजेचा ऐतिहासिक पुरावा देतात.
+                            </p>
+                        </div>
+
+                        <div class="museum-card rounded-2xl p-6 border-kalinga-gold/45">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">
+                                <span class="lang-en">Maritime Lore • c. 1676 CE</span> <span class="lang-mr font-marathi">• सागरी इतिहास</span>
+                            </span>
+                            <h4 class="mt-1.5 font-display font-bold text-lg text-white">
+                                <span class="lang-en">The 'Black Pagoda' vs. 'White Pagoda'</span>
+                                <span class="lang-mr block font-marathi text-base text-kalinga-radiant">'ब्लॅक पॅगोडा' आणि 'व्हाईट पॅगोडा'</span>
+                            </h4>
+                            <p class="lang-en mt-2 text-xs sm:text-sm text-kalinga-sand leading-relaxed">
+                                Around <strong class="text-white">1676 CE</strong>, European sailors navigating the Bay of Bengal named Konark the <strong class="text-kalinga-radiant">"Black Pagoda"</strong> due to its dark-weathered towering spire—contrasting with Puri's Jagannath Temple, known as the <strong class="text-white">"White Pagoda"</strong>.
+                            </p>
+                            <p class="lang-mr mt-2 font-marathi text-xs sm:text-sm text-kalinga-stone leading-relaxed">
+                                सुमारे <strong class="text-white">१६७६ इ.स.</strong> च्या आसपास बंगालच्या उपसागरातून प्रवास करणाऱ्या युरोपीय खलाशांनी समुद्रातून दिसणाऱ्या काळ्या दगडांच्या उंच शिखरामुळे या मंदिराला <strong class="text-kalinga-radiant">'ब्लॅक पॅगोडा' (Black Pagoda)</strong> नाव दिले, तर पुरीच्या जगन्नाथ मंदिराला <strong class="text-white">'व्हाईट पॅगोडा'</strong> म्हटले जात असे.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Legend of Bisu Maharana & 12-Year-Old Dharmapada -->
+                <div class="lg:col-span-5">
+                    <div class="h-full rounded-3xl bg-gradient-to-br from-kalinga-crimson/90 via-[#591E11] to-obsidian-950 text-parchment p-6 sm:p-8 border border-kalinga-radiant/45 shadow-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-kalinga-radiant/40 text-kalinga-radiant text-xs font-semibold uppercase tracking-wider">
+                                <span class="lang-en">Kalinga Craftsmanship Lore</span>
+                                <span class="lang-mr font-marathi">• शिल्पकारांचे अमर बलिदान</span>
+                            </div>
+                            <h3 class="mt-4 font-display text-2xl font-bold text-white leading-snug">
+                                <span class="lang-en">Bisu Maharana &amp; The Sacrifice of Dharmapada</span>
+                                <span class="lang-mr block font-marathi text-xl text-kalinga-radiant mt-1">बिसु महाराणा आणि १२ वर्षीय धर्मपदचे बलिदान</span>
+                            </h3>
+                            <p class="lang-en mt-4 text-sm sm:text-base text-kalinga-sand leading-relaxed">
+                                Under chief sculptor <strong class="text-white">Bisu Maharana</strong>, a guild of <strong class="text-kalinga-radiant">1,200 master artisans</strong> labored continuously for <strong class="text-white">12 years</strong>. When the crowning <em>Kalasha</em> stone could not be balanced atop the sanctum spire, Bisu Maharana's <strong class="text-kalinga-radiant">12-year-old son Dharmapada</strong> solved the complex structural problem—and leaped into the sea to protect the lives and honor of the 1,200 craftsmen.
+                            </p>
+                            <p class="lang-mr mt-3 font-marathi text-sm text-amber-100/95 leading-relaxed">
+                                प्रसिद्ध लोककथेनुसार, मुख्य शिल्पकार <strong class="text-white">बिसु महाराणा</strong> यांच्या नेतृत्वाखाली सुमारे <strong class="text-kalinga-radiant">१,२०० कारागिरांनी</strong> सलग <strong class="text-white">१२ वर्षे</strong> परिश्रम करून हे मंदिर घडवले. जेव्हा मंदिराच्या शिखरावरील मुख्य कलश बसवणे अशक्य झाले, तेव्हा बिसु महाराणा यांचा <strong class="text-kalinga-radiant">१२ वर्षांचा पुत्र धर्मपद</strong> याने ती क्लिष्ट तांत्रिक समस्या सोडवली आणि १,२०० कारागिरांचे प्राण वाचवण्यासाठी समुद्रात उडी घेऊन स्वतःचे बलिदान दिले.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-white/20 grid grid-cols-3 gap-2 text-center">
+                            <div class="p-2 rounded-xl bg-black/35 border border-kalinga-gold/25">
+                                <div class="font-display text-xl font-bold text-kalinga-radiant">1,200</div>
+                                <div class="text-[11px] text-kalinga-sand font-marathi">Artisans / कारागीर</div>
+                            </div>
+                            <div class="p-2 rounded-xl bg-black/35 border border-kalinga-gold/25">
+                                <div class="font-display text-xl font-bold text-kalinga-radiant">12 Yrs</div>
+                                <div class="text-[11px] text-kalinga-sand font-marathi">Years / वर्षे</div>
+                            </div>
+                            <div class="p-2 rounded-xl bg-black/35 border border-kalinga-gold/25">
+                                <div class="font-display text-xl font-bold text-kalinga-radiant">12 Yrs</div>
+                                <div class="text-[11px] text-kalinga-sand font-marathi">Dharmapada / धर्मपद</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3A: EASTERN AXIAL ELEVATION (पूर्व-पश्चिम अक्षीय रचना) -->
+    <section id="architecture" class="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-kalinga-radiant">
+                Section 03A • <span class="font-marathi">कलिंग वास्तुकला आणि पूर्व-पश्चिम अक्षीय रचना</span>
+            </span>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">
+                <span class="lang-en">Eastern Axial Elevation, Seven Horses &amp; Sacred Stones</span>
+                <span class="lang-mr block font-marathi text-2xl sm:text-3xl text-kalinga-radiant mt-1">
+                    पूर्व-पश्चिम अक्षीय रचना, सप्त अश्व आणि बांधकामातील तीन दगड
+                </span>
+            </h2>
+            <p class="lang-en mt-3 text-sm sm:text-base text-kalinga-sand leading-relaxed">
+                Aligned precisely along an <strong class="text-white">East-West solar axis</strong> so the first rays of dawn strike the sanctum directly. Click any of the panorama callout cards or the five sequential blueprint buttons below to inspect each pavilion's photograph and architectural engineering.
+            </p>
+            <p class="lang-mr mt-2 font-marathi text-sm sm:text-base text-kalinga-stone leading-relaxed">
+                उगवत्या सूर्याची पहिली किरणे थेट गर्भगृहात प्रवेश करावीत यासाठी हे मंदिर अचूक <strong class="text-white">पूर्व-पश्चिम अक्षावर</strong> उभारले आहे. खालील छायाचित्रावरील पट्ट्या किंवा पाच बटणांवर क्लिक करून प्रत्येक मंडपाची रचना पहा.
+            </p>
+            <div class="gold-hairline w-48 mt-4"></div>
+        </div>
+
+        <!-- ICONIC FULL-WIDTH EASTERN AXIAL ELEVATION PANORAMA PLATE WITH CLICKABLE CALLOUTS -->
+        <figure class="mt-10 iconic-photo-frame rounded-3xl p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.18em] text-kalinga-radiant font-bold mb-3 px-2">
+                <span>Plate I • Eastern Axial Elevation Panorama (पूर्व-पश्चिम अक्षीय दृश्य)</span>
+                <span>West (Vimana) ⟵ Axis ⟶ East (Sunrise)</span>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-kalinga-gold/45 bg-obsidian-950 aspect-[16/9] sm:aspect-[21/9]">
+                <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg"
+                    data-fallback-svg="elevation"
+                    alt="Eastern Axial Elevation of Konark Sun Temple showing Nata Mandapa aligned with the towering Jagamohana"
+                    class="fallback-img w-full h-full object-cover object-center"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/20 to-transparent pointer-events-none"></div>
+
+                <!-- Clickable Architectural Elevation Callout Buttons -->
+                <div class="absolute bottom-3 left-3 right-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                    <button type="button" data-axis="vimana" class="axis-select-trigger text-left px-3 py-2 rounded-xl bg-obsidian-950/90 hover:bg-obsidian-900 border border-kalinga-gold/55 hover:border-kalinga-radiant backdrop-blur cursor-pointer">
+                        <div class="text-kalinga-radiant font-bold">1. Vimana (~70m)</div>
+                        <div class="text-kalinga-stone font-marathi">पश्चिम • मूळ गर्भगृह</div>
+                    </button>
+                    <button type="button" data-axis="jagamohana" class="axis-select-trigger text-left px-3 py-2 rounded-xl bg-obsidian-950/90 hover:bg-obsidian-900 border border-kalinga-radiant backdrop-blur cursor-pointer">
+                        <div class="text-kalinga-radiant font-bold">2. Jagamohana (~39m)</div>
+                        <div class="text-kalinga-stone font-marathi">मध्य • मुख्य सभा मंडप</div>
+                    </button>
+                    <button type="button" data-axis="natamandira" class="axis-select-trigger text-left px-3 py-2 rounded-xl bg-obsidian-950/90 hover:bg-obsidian-900 border border-kalinga-gold/55 hover:border-kalinga-radiant backdrop-blur cursor-pointer">
+                        <div class="text-kalinga-radiant font-bold">3. Natamandira</div>
+                        <div class="text-kalinga-stone font-marathi">नृत्य मंडप (छतविरहित)</div>
+                    </button>
+                    <button type="button" data-axis="bhogamandapa" class="axis-select-trigger text-left px-3 py-2 rounded-xl bg-obsidian-950/90 hover:bg-obsidian-900 border border-kalinga-gold/55 hover:border-kalinga-radiant backdrop-blur cursor-pointer">
+                        <div class="text-kalinga-radiant font-bold">4. Bhogamandapa</div>
+                        <div class="text-kalinga-stone font-marathi">पूर्व • नैवेद्य मंडप</div>
+                    </button>
+                </div>
+            </div>
+
+            <figcaption class="mt-3.5 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-kalinga-sand">
+                <span>
+                    <span class="lang-en"><strong>Eastern Axial Alignment:</strong> Click any of the 4 callout cards above or the buttons below to inspect each structure along the East-West axis.</span>
+                    <span class="lang-mr block font-marathi text-kalinga-stone mt-0.5"><strong>पूर्व अक्षीय संरेखन:</strong> वरील चारपैकी कोणत्याही कार्डवर किंवा खालील बटणांवर क्लिक करून त्या भागाचे छायाचित्र व माहिती पहा.</span>
+                </span>
+            </figcaption>
+        </figure>
+
+        <!-- INTERACTIVE 5-STAGE EAST-WEST AXIAL PLAN EXPLORER WITH DEDICATED STAGE PHOTOGRAPHS & PREV/NEXT -->
+        <div id="axialInspectorCard" class="mt-8 museum-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-kalinga-gold/25">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">
+                        <span class="lang-en">Interactive Axial Blueprint</span> <span class="lang-mr font-marathi">• चार प्रमुख संरचनात्मक भाग</span>
+                    </span>
+                    <h3 class="font-display text-xl font-bold text-white">
+                        <span class="lang-en">Select an Axial Structure to Inspect Photo &amp; Engineering</span>
+                        <span class="lang-mr block font-marathi text-base text-kalinga-radiant">प्रत्येक भागाचे छायाचित्र आणि स्थापत्य वैशिष्ट्य पहा</span>
+                    </h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="axisPrevBtn" class="px-3 py-1.5 rounded-lg bg-obsidian-950 hover:bg-obsidian-800 border border-kalinga-gold/40 text-xs font-bold text-kalinga-radiant cursor-pointer">
+                        ← Prev
+                    </button>
+                    <button type="button" id="axisNextBtn" class="px-3 py-1.5 rounded-lg bg-obsidian-950 hover:bg-obsidian-800 border border-kalinga-gold/40 text-xs font-bold text-kalinga-radiant cursor-pointer">
+                        Next →
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 Interactive Stage Selector Buttons -->
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <button type="button" data-axis="vimana" id="btn-vimana" class="axis-btn axis-select-trigger text-left p-4 rounded-2xl border border-kalinga-gold/35 bg-obsidian-950 cursor-pointer">
+                    <div class="text-[11px] font-bold uppercase text-kalinga-radiant">West • पश्चिम</div>
+                    <div class="font-display font-bold text-base text-white mt-0.5">1. Vimana</div>
+                    <div class="font-marathi text-xs text-kalinga-stone">विमान (रेखा देउल ~७० मी.)</div>
+                </button>
+
+                <button type="button" data-axis="jagamohana" id="btn-jagamohana" class="axis-btn axis-select-trigger text-left p-4 rounded-2xl border-2 border-kalinga-radiant bg-gradient-to-br from-kalinga-gold/25 to-obsidian-950 cursor-pointer">
+                    <div class="text-[11px] font-bold uppercase text-kalinga-radiant">Surviving • सुरक्षित</div>
+                    <div class="font-display font-bold text-base text-white mt-0.5">2. Jagamohana</div>
+                    <div class="font-marathi text-xs text-kalinga-sand">जगमोहन (पीढ देउल ~३९ मी.)</div>
+                </button>
+
+                <button type="button" data-axis="aruna" id="btn-aruna" class="axis-btn axis-select-trigger text-left p-4 rounded-2xl border border-kalinga-gold/35 bg-obsidian-950 cursor-pointer">
+                    <div class="text-[11px] font-bold uppercase text-kalinga-radiant">Courtyard • प्रांगण</div>
+                    <div class="font-display font-bold text-base text-white mt-0.5">Aruna Stambha</div>
+                    <div class="font-marathi text-xs text-kalinga-stone">अरुण स्तंभ (१०.२६ मी.)</div>
+                </button>
+
+                <button type="button" data-axis="natamandira" id="btn-natamandira" class="axis-btn axis-select-trigger text-left p-4 rounded-2xl border border-kalinga-gold/35 bg-obsidian-950 cursor-pointer">
+                    <div class="text-[11px] font-bold uppercase text-kalinga-radiant">Dance Hall • नृत्य</div>
+                    <div class="font-display font-bold text-base text-white mt-0.5">3. Natamandira</div>
+                    <div class="font-marathi text-xs text-kalinga-stone">नट मंदिर (छतविरहित)</div>
+                </button>
+
+                <button type="button" data-axis="bhogamandapa" id="btn-bhogamandapa" class="axis-btn axis-select-trigger text-left p-4 rounded-2xl border border-kalinga-gold/35 bg-obsidian-950 cursor-pointer">
+                    <div class="text-[11px] font-bold uppercase text-kalinga-radiant">East • सूर्योदय</div>
+                    <div class="font-display font-bold text-base text-white mt-0.5">4. Bhogamandapa</div>
+                    <div class="font-marathi text-xs text-kalinga-stone">भोग मंडप (नैवेद्य कक्ष)</div>
+                </button>
+            </div>
+
+            <!-- Dynamic Stage Detail Card with Real Photograph + Description -->
+            <div class="mt-6 grid lg:grid-cols-12 gap-6 items-center bg-obsidian-950/90 rounded-2xl p-5 sm:p-6 border border-kalinga-gold/35">
+                <div class="lg:col-span-5">
+                    <div class="iconic-photo-frame rounded-2xl p-2.5">
+                        <div class="relative overflow-hidden rounded-xl aspect-[16/10] bg-obsidian-900">
+                            <img
+                                id="axisStageImage"
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg"
+                                data-fallback-svg="temple"
+                                alt="Konark Sun Temple Architectural Structure"
+                                class="fallback-img w-full h-full object-cover object-center"
+                            />
+                        </div>
+                        <div id="axisImageCaption" class="mt-2 px-1 text-[11px] text-kalinga-radiant font-semibold">
+                            Jagamohana (Pidha Deula) • 39m Tiered Assembly Hall
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 id="axisTitle" class="font-display text-xl sm:text-2xl font-bold text-white"></h4>
+                        <span id="axisBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-kalinga-gold/20 text-kalinga-radiant border border-kalinga-gold/40"></span>
+                    </div>
+                    <div id="axisDescription" class="text-sm sm:text-base text-kalinga-sand leading-relaxed space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-kalinga-gold/20 text-xs text-kalinga-stone flex flex-wrap items-center gap-2">
+                <strong class="text-kalinga-radiant">
+                    <span class="lang-en">South-West Precinct Auxiliary Shrines:</span>
+                    <span class="lang-mr font-marathi"><span class="lang-en"> • </span>नैऋत्य परिसरातील सहाय्यक स्मारके:</span>
+                </strong>
+                <span class="lang-en">Mayadevi Temple (11th Century) • Vaishnava Temple (1956 Excavation) • Ancient Temple Kitchen</span>
+                <span class="lang-mr font-marathi">मायादेवी मंदिर (११ वे शतक) • वैष्णव मंदिर (१९५६ चे उत्खनन) • प्राचीन स्वयंपाकघर</span>
+            </div>
+        </div>
+
+        <!-- 7 Prastara Horses Interactive Vedic Meter Explorer + Three Stones -->
+        <div class="mt-10 grid lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 museum-card rounded-3xl p-6 sm:p-7">
+                <div class="text-xs font-bold uppercase tracking-wider text-kalinga-radiant">
+                    <span class="lang-en">7 Stone Steeds</span> <span class="lang-mr font-marathi">• ७ प्रस्तर अश्व (सात घोडे)</span>
+                </div>
+                <h3 class="mt-1.5 font-display text-xl font-bold text-white">
+                    <span class="lang-en">Seven Horses &amp; Vedic Sanskrit Meters</span>
+                    <span class="lang-mr block font-marathi text-lg text-kalinga-radiant">आठवड्याचे सात दिवस आणि सात वैदिक छंद</span>
+                </h3>
+                <p class="lang-en mt-2.5 text-sm text-kalinga-sand leading-relaxed">
+                    Flanking the eastern steps, <strong class="text-white">seven stone horses</strong> pull Surya's chariot—representing the <strong class="text-kalinga-radiant">7 days of the week</strong> and the <strong class="text-white">7 sacred Sanskrit meters (Chhandas)</strong>. Select a steed below:
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm text-kalinga-stone leading-relaxed">
+                    पूर्वेकडील पायऱ्यांजवळ रथ ओढणारे सात भव्य दगडी घोडे कोरलेले आहेत. हे आठवड्याचे सात वार आणि सात संस्कृत छंदांचे प्रतीक आहेत:
+                </p>
+
+                <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2" id="horseMetersGrid">
+                    <button type="button" data-meter="0" class="meter-btn px-3 py-2 rounded-xl bg-kalinga-gold text-obsidian-950 text-xs font-bold text-left border border-kalinga-radiant cursor-pointer">
+                        1. Gayatri <span class="block font-marathi text-[11px] font-normal">गायत्री</span>
+                    </button>
+                    <button type="button" data-meter="1" class="meter-btn px-3 py-2 rounded-xl bg-obsidian-950 text-white text-xs font-bold text-left border border-kalinga-gold/30 cursor-pointer">
+                        2. Brihati <span class="block font-marathi text-[11px] font-normal text-kalinga-stone">बृहती</span>
+                    </button>
+                    <button type="button" data-meter="2" class="meter-btn px-3 py-2 rounded-xl bg-obsidian-950 text-white text-xs font-bold text-left border border-kalinga-gold/30 cursor-pointer">
+                        3. Ushnik <span class="block font-marathi text-[11px] font-normal text-kalinga-stone">उष्णिक्</span>
+                    </button>
+                    <button type="button" data-meter="3" class="meter-btn px-3 py-2 rounded-xl bg-obsidian-950 text-white text-xs font-bold text-left border border-kalinga-gold/30 cursor-pointer">
+                        4. Jagati <span class="block font-marathi text-[11px] font-normal text-kalinga-stone">जगती</span>
+                    </button>
+                    <button type="button" data-meter="4" class="meter-btn px-3 py-2 rounded-xl bg-obsidian-950 text-white text-xs font-bold text-left border border-kalinga-gold/30 cursor-pointer">
+                        5. Trishtubh <span class="block font-marathi text-[11px] font-normal text-kalinga-stone">त्रिष्टुभ</span>
+                    </button>
+                    <button type="button" data-meter="5" class="meter-btn px-3 py-2 rounded-xl bg-obsidian-950 text-white text-xs font-bold text-left border border-kalinga-gold/30 cursor-pointer">
+                        6. Anushtubh <span class="block font-marathi text-[11px] font-normal text-kalinga-stone">अनुष्टुभ</span>
+                    </button>
+                    <button type="button" data-meter="6" class="meter-btn px-3 py-2 rounded-xl bg-obsidian-950 text-white text-xs font-bold text-left border border-kalinga-gold/30 cursor-pointer sm:col-span-3">
+                        7. Pankti <span class="font-marathi text-[11px] font-normal text-kalinga-stone ml-1">(पंक्ति • ७ वा दिवस आणि वैदिक छंद)</span>
+                    </button>
+                </div>
+
+                <div id="meterDetailBox" class="mt-4 p-3.5 rounded-xl bg-obsidian-950 border border-kalinga-gold/40 text-xs text-kalinga-sand space-y-1"></div>
+            </div>
+
+            <!-- Three Sacred Stones Geological Cards -->
+            <div class="lg:col-span-7 museum-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-kalinga-radiant">
+                        <span class="lang-en">Geological Mastery</span> <span class="lang-mr font-marathi">• बांधकामात वापरलेले तीन प्रकारचे दगड</span>
+                    </div>
+                    <h3 class="mt-1.5 font-display text-xl font-bold text-white">
+                        <span class="lang-en">Three Distinct Stones Selected for Structural &amp; Sculptural Roles</span>
+                        <span class="lang-mr block font-marathi text-lg text-kalinga-radiant">रचना आणि शिल्पकलेनुसार निवडलेले तीन विशेष पाषाण</span>
+                    </h3>
+                    <div class="mt-5 grid sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-kalinga-gold/35">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#D6A461] to-[#9A632C] mb-3 border-2 border-kalinga-radiant shadow"></div>
+                            <h4 class="font-display font-bold text-sm text-white">Khondalite</h4>
+                            <div class="font-marathi text-xs text-kalinga-radiant font-bold">खोंडालाइट दगड</div>
+                            <p class="lang-en mt-2 text-xs text-kalinga-sand leading-relaxed">
+                                Used for the main temple body and exterior walls; weathered faster due to coastal sea salinity.
+                            </p>
+                            <p class="lang-mr mt-1.5 font-marathi text-xs text-kalinga-stone leading-relaxed">
+                                मंदिराचा मुख्य साचा आणि भिंतींच्या बांधकामात वापर; समुद्री खारेपणामुळे याची झीज तुलनेने वेगाने झाली.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-emerald-500/35">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#2B3D34] to-[#111915] mb-3 border-2 border-emerald-400 shadow"></div>
+                            <h4 class="font-display font-bold text-sm text-white">Chlorite</h4>
+                            <div class="font-marathi text-xs text-emerald-400 font-bold">क्लोराइट दगड</div>
+                            <p class="lang-en mt-2 text-xs text-kalinga-sand leading-relaxed">
+                                Ultra-hard, dense dark green-black stone reserved for main doorframes, the Navagraha slab, and colossal Surya idols.
+                            </p>
+                            <p class="lang-mr mt-1.5 font-marathi text-xs text-kalinga-stone leading-relaxed">
+                                अत्यंत कठीण व गडद हिरवा-काळा दगड; मुख्य प्रवेशद्वाराच्या चौकटी, नवग्रह पट्टिका आणि सूर्यदेवाच्या मुख्य मूर्तींसाठी वापर.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-kalinga-crimson/50">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#9E3B24] to-[#591C0E] mb-3 border-2 border-kalinga-copper shadow"></div>
+                            <h4 class="font-display font-bold text-sm text-white">Laterite</h4>
+                            <div class="font-marathi text-xs text-kalinga-copper font-bold">लॅटराइट (जांभा दगड)</div>
+                            <p class="lang-en mt-2 text-xs text-kalinga-sand leading-relaxed">
+                                Load-bearing stone utilized for the underground foundation, staircases, and internal core of the chariot plinth.
+                            </p>
+                            <p class="lang-mr mt-1.5 font-marathi text-xs text-kalinga-stone leading-relaxed">
+                                पाया, पायऱ्या आणि चबुतऱ्याच्या आतील भागाला भक्कम आधार देण्यासाठी वापरलेला मजबूत दगड.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3B: ASTRONOMICAL STONE WHEEL & INTERACTIVE SUNDIAL DIPTYCH -->
+    <section id="sundial" class="py-16 sm:py-24 bg-obsidian-900/80 border-y border-kalinga-gold/30 text-parchment relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-kalinga-radiant">
+                    Section 03B • <span class="font-marathi">२४ कोरीव चाके आणि खगोलशास्त्रीय सूर्यघड्याळ</span>
+                </span>
+                <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">
+                    <span class="lang-en">Astronomical Stone Wheel &amp; Solar Sundial Diptych</span>
+                    <span class="lang-mr block font-marathi text-2xl sm:text-3xl text-kalinga-radiant mt-1">
+                        कोणार्क दगडी रथचक्र आणि सूर्यघड्याळ — अचूक कालमापन यंत्र
+                    </span>
+                </h2>
+                <p class="lang-en mt-3 text-sm sm:text-base text-kalinga-sand leading-relaxed">
+                    Twelve pairs of monumental wheels (<strong class="text-white">24 total</strong>, diameter <strong class="text-kalinga-radiant">2.97–3.7 m / 10–12 ft</strong>) flank the plinth—representing the <strong class="text-white">12 months</strong> (divided into <em>Shukla</em> and <em>Krishna Paksha</em>) and functioning as high-precision solar clocks.
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm sm:text-base text-kalinga-stone leading-relaxed">
+                    रथाच्या चबुतऱ्याच्या दोन्ही बाजूंना १२-१२ (एकूण <strong class="text-white">२४</strong>) भव्य दगडी चाके आहेत, ज्यांचा व्यास <strong class="text-kalinga-radiant">२.९७ ते ३.७ मीटर (१०–१२ फूट)</strong> आहे. ही चाके वर्षाचे १२ महिने (शुक्ल व कृष्ण पक्ष) दर्शवतात आणि अचूक सूर्यघड्याळाचे (Sundial) कार्य करतात.
+                </p>
+                <div class="gold-hairline w-48 mt-4"></div>
+            </div>
+
+            <!-- SIDE-BY-SIDE ICONIC DIPTYCH: REAL CARVED WHEEL PHOTO + INTERACTIVE SHADOW CALIBRATION -->
+            <div class="mt-10 grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- LEFT 6 COLS: ICONIC MUSEUM PHOTOGRAPH OF THE ACTUAL CARVED STONE SUNDIAL WHEEL -->
+                <figure class="lg:col-span-6 iconic-photo-frame rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
+                    <span class="bracket-tr" aria-hidden="true"></span>
+                    <span class="bracket-bl" aria-hidden="true"></span>
+
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.18em] text-kalinga-radiant font-bold mb-2.5 px-2">
+                            <span>Plate II • Carved Khondalite Chariot Sundial Wheel</span>
+                            <span class="font-marathi">२४ चाकांपैकी १ रथचक्र</span>
+                        </div>
+
+                        <!-- Architectural Top Dimension Ruler -->
+                        <div class="mb-2 px-3 py-1.5 rounded-xl bg-obsidian-950/90 border border-kalinga-gold/35 flex items-center justify-between text-[11px] text-kalinga-sand font-mono">
+                            <span class="text-kalinga-radiant font-bold">⟵ Ø 2.97m – 3.70m (10 – 12 ft) ⟶</span>
+                            <span class="font-marathi text-kalinga-stone">खोंडालाइट पाषाण शिल्प</span>
+                        </div>
+
+                        <!-- Full-Bleed Museum Bezel Image with Interactive Hotspot Pins -->
+                        <div class="relative overflow-hidden rounded-2xl border-2 border-kalinga-gold/55 bg-obsidian-950 aspect-[4/3] shadow-inner">
+                            <img
+                                id="sundialWheelPhoto"
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Konark_Sun_Temple_Wheel.jpg?width=1200"
+                                data-secondary-src="https://commons.wikimedia.org/wiki/Special:FilePath/Konark_wheel.jpg?width=1200"
+                                data-fallback-svg="wheel"
+                                alt="Carved Khondalite Chariot Sundial Wheel at Konark Sun Temple, Odisha"
+                                class="fallback-img w-full h-full object-cover object-center"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/95 via-obsidian-950/15 to-obsidian-950/30 pointer-events-none"></div>
+
+                            <!-- Interactive Hotspot Callout Pins on the Khondalite Wheel -->
+                            <button
+                                type="button"
+                                data-hotspot="hub"
+                                id="hotspot-pin-hub"
+                                aria-label="Inspect Khondalite Bas-Relief Hub Medallion"
+                                class="wheel-hotspot-pin absolute top-[48%] left-[49%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-kalinga-gold text-obsidian-950 font-display font-black text-xs border-2 border-white shadow-[0_0_16px_rgba(242,199,110,0.95)] flex items-center justify-center cursor-pointer z-10"
+                            >
+                                1
+                            </button>
+
+                            <button
+                                type="button"
+                                data-hotspot="major"
+                                id="hotspot-pin-major"
+                                aria-label="Inspect 8 Major Spokes"
+                                class="wheel-hotspot-pin absolute top-[28%] left-[63%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian-950/90 text-kalinga-radiant font-display font-black text-xs border-2 border-kalinga-radiant shadow-lg flex items-center justify-center cursor-pointer z-10"
+                            >
+                                2
+                            </button>
+
+                            <button
+                                type="button"
+                                data-hotspot="minor"
+                                id="hotspot-pin-minor"
+                                aria-label="Inspect 8 Minor Spokes"
+                                class="wheel-hotspot-pin absolute top-[66%] left-[67%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian-950/90 text-kalinga-radiant font-display font-black text-xs border-2 border-kalinga-radiant shadow-lg flex items-center justify-center cursor-pointer z-10"
+                            >
+                                3
+                            </button>
+
+                            <button
+                                type="button"
+                                data-hotspot="beads"
+                                id="hotspot-pin-beads"
+                                aria-label="Inspect 30 Rim Beaded Studs"
+                                class="wheel-hotspot-pin absolute top-[17%] left-[44%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian-950/90 text-kalinga-radiant font-display font-black text-xs border-2 border-kalinga-radiant shadow-lg flex items-center justify-center cursor-pointer z-10"
+                            >
+                                4
+                            </button>
+
+                            <!-- Bottom Overlay Quick-Select Hotspot Pills -->
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px] z-10">
+                                <button type="button" data-hotspot="hub" id="hotspot-tab-hub" class="wheel-hotspot-tab px-2 py-1.5 rounded-lg bg-kalinga-gold text-obsidian-950 font-bold border border-white text-left cursor-pointer">
+                                    1. Hub Medallion <span class="block font-marathi font-normal">मध्य चक्र</span>
+                                </button>
+                                <button type="button" data-hotspot="major" id="hotspot-tab-major" class="wheel-hotspot-tab px-2 py-1.5 rounded-lg bg-obsidian-950/90 text-kalinga-sand font-bold border border-kalinga-gold/45 text-left cursor-pointer">
+                                    2. 8 Major Spokes <span class="block font-marathi font-normal text-kalinga-stone">८ मुख्य आरे</span>
+                                </button>
+                                <button type="button" data-hotspot="minor" id="hotspot-tab-minor" class="wheel-hotspot-tab px-2 py-1.5 rounded-lg bg-obsidian-950/90 text-kalinga-sand font-bold border border-kalinga-gold/45 text-left cursor-pointer">
+                                    3. 8 Minor Spokes <span class="block font-marathi font-normal text-kalinga-stone">८ सूक्ष्म आरे</span>
+                                </button>
+                                <button type="button" data-hotspot="beads" id="hotspot-tab-beads" class="wheel-hotspot-tab px-2 py-1.5 rounded-lg bg-obsidian-950/90 text-kalinga-sand font-bold border border-kalinga-gold/45 text-left cursor-pointer">
+                                    4. Rim Beads <span class="block font-marathi font-normal text-kalinga-stone">३० कोरीव मणी</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Hotspot Explanation Box -->
+                        <div id="wheelHotspotDetail" class="mt-3 p-3.5 rounded-2xl bg-obsidian-950 border border-kalinga-gold/45 text-xs text-kalinga-sand leading-relaxed"></div>
+                    </div>
+
+                    <!-- Archival Museum Caption Plaque -->
+                    <figcaption class="mt-4 pt-3 border-t border-kalinga-gold/25 px-1 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white">
+                                <span class="lang-en">Carved Khondalite Chariot Sundial Wheel</span>
+                                <span class="lang-mr block font-marathi text-sm sm:text-base text-kalinga-radiant">सूक्ष्म शिल्पकलेने नटलेले दगडी सूर्यचक्र</span>
+                            </h3>
+                            <span class="text-[11px] font-mono text-kalinga-radiant">ASI ARCHIVE • c. 1250 CE</span>
+                        </div>
+                        <p class="lang-en text-xs text-kalinga-sand leading-relaxed">
+                            Sculpted directly into the Khondalite plinth, each of the 24 chariot wheels measures <strong class="text-white">2.97–3.7 meters (10–12 ft)</strong> in diameter and functions as an astronomical timepiece accurate to within <strong class="text-kalinga-radiant">3 minutes</strong>.
+                        </p>
+                        <p class="lang-mr font-marathi text-xs text-kalinga-stone leading-relaxed">
+                            खोंडालाइट दगडाच्या चबुतऱ्यावर कोरलेले हे २.९७ ते ३.७ मीटर व्यासाचे रथचक्र केवळ अलंकार नसून <strong class="text-kalinga-radiant">३ मिनिटांच्या अचूकतेने</strong> वेळ सांगणारे प्राचीन खगोलशास्त्रीय यंत्र आहे.
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <!-- RIGHT 6 COLS: INTERACTIVE SOLAR SHADOW CALIBRATION INSTRUMENT -->
+                <div class="lg:col-span-6 museum-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="flex flex-col items-center">
+                        <div class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-kalinga-radiant font-bold mb-2">
+                            <span>Interactive Shadow Instrument</span>
+                            <span class="font-marathi">सावली कालमापन यंत्र</span>
+                        </div>
+
+                        <div class="relative w-full max-w-[260px] aspect-square my-1">
+                            <svg id="konarkWheelSvg" viewBox="0 0 340 340" class="w-full h-full" role="img" aria-label="Interactive Konark Sundial Wheel casting a real-time shadow">
+                                <defs>
+                                    <radialGradient id="wheelStoneGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="55%" stop-color="#A66332"/>
+                                        <stop offset="88%" stop-color="#6B3A1B"/>
+                                        <stop offset="100%" stop-color="#3B1D0D"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <circle cx="170" cy="170" r="156" fill="url(#wheelStoneGrad)" stroke="#F2C76E" stroke-width="3"/>
+                                <circle cx="170" cy="170" r="134" fill="#17110C" stroke="#D49A3A" stroke-width="2"/>
+
+                                <g id="wheelSpokesGroup"></g>
+
+                                <circle cx="170" cy="170" r="30" fill="#B85D38" stroke="#F2C76E" stroke-width="2.5"/>
+                                <circle cx="170" cy="170" r="13" fill="#0E0A07" stroke="#FDE68A" stroke-width="1.8"/>
+
+                                <g id="shadowGroup" transform="rotate(-45 170 170)">
+                                    <polygon points="165,170 175,170 171.5,24 168.5,24" fill="rgba(10, 7, 5, 0.92)"/>
+                                    <circle cx="170" cy="26" r="5.5" fill="#F2C76E" stroke="#0E0A07" stroke-width="1.5"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Controls & Prahara Readout -->
+                    <div class="mt-4 space-y-4">
+                        <div class="p-5 rounded-2xl bg-obsidian-950 border border-kalinga-gold/40">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs uppercase tracking-wider text-kalinga-stone font-semibold">
+                                    <span class="lang-en">Solar Dial Readout</span> <span class="lang-mr font-marathi">• सूर्यघड्याळ वेळ</span>
+                                </span>
+                                <span id="praharBadge" class="px-3 py-1 rounded-full bg-kalinga-gold/20 border border-kalinga-radiant/45 text-kalinga-radiant text-xs font-bold">
+                                    Prahar 2 • पूर्वाण्ह
+                                </span>
+                            </div>
+
+                            <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-3">
+                                <div>
+                                    <div id="solarTimeDisplay" class="font-display text-3xl sm:text-4xl font-extrabold text-kalinga-radiant">
+                                        09:00 AM
+                                    </div>
+                                    <div id="ghatikaReadout" class="text-[11px] font-mono text-kalinga-stone mt-0.5">
+                                        7.5 Ghatikas since Sunrise • ७.५ घटिका
+                                    </div>
+                                </div>
+                                <button type="button" id="syncTimeBtn" class="px-3.5 py-1.5 rounded-xl bg-kalinga-gold hover:bg-kalinga-radiant text-obsidian-950 border border-kalinga-radiant text-xs font-bold cursor-pointer">
+                                    ⏱ <span class="lang-en">Sync Current Time</span> <span class="lang-mr font-marathi">सध्याची वेळ</span>
+                                </button>
+                            </div>
+
+                            <!-- Quick Solar Time Preset Buttons -->
+                            <div class="mt-3 grid grid-cols-3 gap-2">
+                                <button type="button" data-minutes="360" class="sundial-preset-btn px-2.5 py-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 border border-kalinga-gold/35 text-[11px] font-bold text-kalinga-sand cursor-pointer">
+                                    🌅 06:00 AM
+                                </button>
+                                <button type="button" data-minutes="720" class="sundial-preset-btn px-2.5 py-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 border border-kalinga-gold/35 text-[11px] font-bold text-kalinga-sand cursor-pointer">
+                                    ☀️ 12:00 PM
+                                </button>
+                                <button type="button" data-minutes="1080" class="sundial-preset-btn px-2.5 py-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 border border-kalinga-gold/35 text-[11px] font-bold text-kalinga-sand cursor-pointer">
+                                    🌇 06:00 PM
+                                </button>
+                            </div>
+
+                            <p id="solarTimeNote" class="mt-2.5 text-xs text-kalinga-sand leading-relaxed"></p>
+
+                            <div class="mt-3.5">
+                                <label for="sunTimeSlider" class="sr-only">Adjust Solar Time</label>
+                                <input id="sunTimeSlider" type="range" min="360" max="1080" step="3" value="540" class="w-full sundial-range">
+                                <div class="flex justify-between text-[11px] text-kalinga-stone mt-2 font-medium">
+                                    <span>06:00 AM (सूर्योदय)</span>
+                                    <span>12:00 PM (मध्यान्ह)</span>
+                                    <span>06:00 PM (सूर्यास्त)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Astronomical Geometry Cards -->
+                        <div class="grid grid-cols-3 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-obsidian-950 border border-kalinga-gold/30">
+                                <div class="font-display text-sm font-bold text-kalinga-radiant">8 Major</div>
+                                <div class="font-marathi text-[11px] text-amber-200 font-semibold">८ मुख्य आरे</div>
+                                <p class="text-[11px] text-kalinga-stone mt-1">3-hr Prahar (३ तास)</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian-950 border border-kalinga-gold/30">
+                                <div class="font-display text-sm font-bold text-kalinga-radiant">8 Minor</div>
+                                <div class="font-marathi text-[11px] text-amber-200 font-semibold">८ पातळ आरे</div>
+                                <p class="text-[11px] text-kalinga-stone mt-1">1.5-hr (९० मिनिटे)</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian-950 border border-kalinga-gold/30">
+                                <div class="font-display text-sm font-bold text-kalinga-radiant">30 Beads</div>
+                                <div class="font-marathi text-[11px] text-amber-200 font-semibold">३० कोरीव मणी</div>
+                                <p class="text-[11px] text-kalinga-stone mt-1">3-min precision</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: मूर्तिकला, शिल्प आणि मंदिर परिसरातील इतर स्मारके -->
+    <section id="sculptures" class="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-kalinga-radiant">
+                    Section 04 • <span class="font-marathi">मूर्तिकला, शिल्प आणि मंदिर परिसरातील इतर स्मारके</span>
+                </span>
+                <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">
+                    <span class="lang-en">Sculptural Gallery &amp; Complex Monuments</span>
+                    <span class="lang-mr block font-marathi text-2xl sm:text-3xl text-kalinga-radiant mt-1">
+                        सूर्य प्रतिमा, वादक शिल्प, अरुण स्तंभ आणि सहाय्यक मंदिरे
+                    </span>
+                </h2>
+            </div>
+
+            <!-- Interactive Filter Pills -->
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <button type="button" data-filter="all" id="filter-all" class="sculp-filter px-4 py-2 rounded-full bg-kalinga-gold text-obsidian-950 border border-kalinga-radiant cursor-pointer">
+                    <span class="lang-en">All Exhibits</span> <span class="lang-mr font-marathi">सर्व शिल्पे</span>
+                </button>
+                <button type="button" data-filter="surya" id="filter-surya" class="sculp-filter px-4 py-2 rounded-full bg-obsidian-900 text-kalinga-sand border border-kalinga-gold/40 cursor-pointer">
+                    <span class="lang-en">3 Surya Idols</span> <span class="lang-mr font-marathi">३ सूर्य मूर्ती</span>
+                </button>
+                <button type="button" data-filter="reliefs" id="filter-reliefs" class="sculp-filter px-4 py-2 rounded-full bg-obsidian-900 text-kalinga-sand border border-kalinga-gold/40 cursor-pointer">
+                    <span class="lang-en">Music &amp; Upana Art</span> <span class="lang-mr font-marathi">संगीत व जनजीवन</span>
+                </button>
+                <button type="button" data-filter="monuments" id="filter-monuments" class="sculp-filter px-4 py-2 rounded-full bg-obsidian-900 text-kalinga-sand border border-kalinga-gold/40 cursor-pointer">
+                    <span class="lang-en">Aruna Stambha &amp; Shrines</span> <span class="lang-mr font-marathi">अरुण स्तंभ व मंदिरे</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article data-category="surya" class="sculp-card museum-card rounded-2xl p-6 border-t-4 border-t-kalinga-gold">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">Southern Wall Niche • दक्षिण दिशा</span>
+                <h3 class="mt-1 font-display text-lg font-bold text-white">
+                    <span class="lang-en">Rising Sun (Prabhat Surya)</span>
+                    <span class="lang-mr block font-marathi text-base text-kalinga-radiant">दक्षिणेकडील उगवता सूर्य</span>
+                </h3>
+                <p class="lang-en mt-2.5 text-sm text-kalinga-sand leading-relaxed">
+                    Sculpted in dark green-black <strong class="text-white">Chlorite</strong> stone on the southern facade of the main sanctum, depicting a youthful, radiant Surya greeting dawn.
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm text-kalinga-stone leading-relaxed">
+                    मुख्य गर्भगृहाच्या बाहेरील दक्षिण भिंतीवर क्लोराइट दगडात कोरलेली उगवत्या सूर्याची भव्य आणि तेजस्वी प्रतिमा.
+                </p>
+            </article>
+
+            <article data-category="surya" class="sculp-card museum-card rounded-2xl p-6 border-t-4 border-t-kalinga-copper">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">Western Wall Niche • पश्चिम दिशा</span>
+                <h3 class="mt-1 font-display text-lg font-bold text-white">
+                    <span class="lang-en">Midday Sun (Madhyahna Surya)</span>
+                    <span class="lang-mr block font-marathi text-base text-kalinga-radiant">पश्चिमेकडील मध्यान्ह सूर्य</span>
+                </h3>
+                <p class="lang-en mt-2.5 text-sm text-kalinga-sand leading-relaxed">
+                    Carved in lustrous Chlorite on the western sanctum wall, portraying the Sun God in full imperial majesty at the solar zenith.
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm text-kalinga-stone leading-relaxed">
+                    पश्चिम भिंतीवरील कोनाड्यात क्लोराइट पाषाणात कोरलेली मध्यान्ह सूर्याची भव्य आणि राजेशाही मूर्ती.
+                </p>
+            </article>
+
+            <article data-category="surya" class="sculp-card museum-card rounded-2xl p-6 border-t-4 border-t-kalinga-crimson">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">Northern Wall Niche • उत्तर दिशा</span>
+                <h3 class="mt-1 font-display text-lg font-bold text-white">
+                    <span class="lang-en">Setting Sun (Astachala Surya)</span>
+                    <span class="lang-mr block font-marathi text-base text-kalinga-radiant">उत्तरेकडील अस्ताचल सूर्य</span>
+                </h3>
+                <p class="lang-en mt-2.5 text-sm text-kalinga-sand leading-relaxed">
+                    Set within the northern niche, capturing the serene, reflective dignity of the setting sun completing its cosmic journey.
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm text-kalinga-stone leading-relaxed">
+                    उत्तर भिंतीवर स्थापित अस्ताला जाणाऱ्या सूर्याची शांत आणि गंभीर भावमुद्रेतील क्लोराइट मूर्ती.
+                </p>
+            </article>
+
+            <article data-category="reliefs" class="sculp-card museum-card rounded-2xl p-6">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">Jagamohana Pidha Roofs • संगीत व नृत्य शिल्प</span>
+                <h3 class="mt-1 font-display text-lg font-bold text-white">
+                    <span class="lang-en">Life-Size Celestial Musicians</span>
+                    <span class="lang-mr block font-marathi text-base text-kalinga-radiant">वीणा, मर्दल आणि करताल वादकांच्या मूर्ती</span>
+                </h3>
+                <p class="lang-en mt-2.5 text-sm text-kalinga-sand leading-relaxed">
+                    Gracing the three-tiered roofs of the Jagamohana are monumental stone figures of female musicians playing the <strong class="text-white">Veena</strong>, <strong class="text-white">Mardala</strong>, and <strong class="text-white">Kartala</strong>.
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm text-kalinga-stone leading-relaxed">
+                    जगमोहनच्या तीन-स्तरीय छतांवर वीणा, मर्दल आणि करताल वाजवणाऱ्या वादनकारांच्या भव्य (आदमकद) शिल्पमूर्ती स्थापित आहेत.
+                </p>
+            </article>
+
+            <article data-category="reliefs" class="sculp-card museum-card rounded-2xl p-6">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">Upana Friezes • जनजीवन व कलात्मक विविधता</span>
+                <h3 class="mt-1 font-display text-lg font-bold text-white">
+                    <span class="lang-en">13th-Century Life &amp; Sacred Deities</span>
+                    <span class="lang-mr block font-marathi text-base text-kalinga-radiant">१३ व्या शतकातील समाजजीवन व देवदेवता</span>
+                </h3>
+                <p class="lang-en mt-2.5 text-sm text-kalinga-sand leading-relaxed">
+                    Lower plinth friezes depict elephant processions, warriors, hunters, daily life, Kamasutra-inspired <em>Mithuna</em> art, and images of <strong class="text-white">Durga, Vishnu (Jagannath), and Shiva</strong>.
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm text-kalinga-stone leading-relaxed">
+                    खालच्या स्तरावर (उपान) हत्तींच्या मिरवणुका, सैनिक, शिकारी, सामान्य जनजीवन, कामसूत्र प्रेरित मिथुन शिल्पे तसेच <strong class="text-white">दुर्गा, विष्णू (जगन्नाथ) आणि शिव</strong> यांच्या प्रतिमा कोरलेल्या आहेत.
+                </p>
+            </article>
+
+            <article data-category="monuments" class="sculp-card museum-card rounded-2xl p-6 border-kalinga-gold/50">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-kalinga-radiant">Complex Monuments • अरुण स्तंभ व इतर मंदिरे</span>
+                <h3 class="mt-1 font-display text-lg font-bold text-white">
+                    <span class="lang-en">Aruna Stambha &amp; South-West Shrines</span>
+                    <span class="lang-mr block font-marathi text-base text-kalinga-radiant">अरुण स्तंभ, मायादेवी आणि वैष्णव मंदिर</span>
+                </h3>
+                <p class="lang-en mt-2.5 text-sm text-kalinga-sand leading-relaxed">
+                    The <strong class="text-white">10.26 m (33 ft 8 in)</strong> monolithic Chlorite <strong class="text-kalinga-radiant">Aruna Stambha</strong> was moved by Maratha rulers in the late 18th century to Puri's Jagannath Temple Lion Gate. The SW precinct houses the <strong class="text-white">11th-c. Mayadevi Temple</strong> (1900–1910) and <strong class="text-white">Vaishnava Temple</strong> (1956, with Balarama, Varaha &amp; Vamana idols).
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm text-kalinga-stone leading-relaxed">
+                    <strong class="text-white">१०.२६ मीटर (३३ फूट ८ इंच)</strong> उंचीचा एकाश्म क्लोराइट <strong class="text-kalinga-radiant">अरुण स्तंभ</strong> १८ व्या शतकाच्या उत्तरार्धात मराठा शासकांनी पुरीच्या जगन्नाथ मंदिराच्या सिंहद्वारावर स्थापित केला. नैऋत्य परिसरात ११ व्या शतकातील <strong class="text-white">मायादेवी मंदिर</strong> (१९००–१९१० मध्ये शोधले गेले) आणि १९५६ च्या उत्खननात सापडलेले <strong class="text-white">वैष्णव मंदिर</strong> (बलराम, वराह व वामन मूर्तींसह) आहे.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- SECTION 5: पतनाची कारणे आणि आधुनिक संवर्धन प्रयत्न -->
+    <section id="conservation" class="py-16 sm:py-22 bg-obsidian-900/75 border-y border-kalinga-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-kalinga-radiant">
+                        Section 05 • <span class="font-marathi">पतनाची कारणे आणि आधुनिक संवर्धन प्रयत्न</span>
+                    </span>
+                    <h2 class="mt-2 font-display text-3xl font-bold text-white">
+                        <span class="lang-en">Collapse of the Vimana &amp; Modern Conservation</span>
+                        <span class="lang-mr block font-marathi text-2xl text-kalinga-radiant mt-1">मुख्य गर्भगृहाच्या पतनाची कारणे व पुनरुज्जीवन</span>
+                    </h2>
+                    <p class="lang-en mt-3 text-sm sm:text-base text-kalinga-sand leading-relaxed">
+                        Historians attribute the loss of the ~70-meter main sanctum (<em>Vimana</em>) to converging historical and coastal environmental pressures:
+                    </p>
+                    <p class="lang-mr mt-2 font-marathi text-sm sm:text-base text-kalinga-stone leading-relaxed">
+                        मुख्य गर्भगृह (विमान) कोसळण्यामागे इतिहासकार खालील प्रमुख ऐतिहासिक व नैसर्गिक कारणे मानतात:
+                    </p>
+
+                    <div class="mt-5 space-y-3 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-kalinga-gold/35">
+                            <strong class="text-kalinga-radiant">1. 1568 CE Invasion (कालापहाडचे आक्रमण):</strong>
+                            <span class="lang-en block mt-1 text-kalinga-sand">Structural desecration during raids led by Kalapahad, general of Bengal Sultan Sulaiman Karrani (c. 1568 CE).</span>
+                            <span class="lang-mr block mt-1 font-marathi text-kalinga-stone">बंगालचा सुलतान सुलेमान कर्रानी याचा सेनापती कालापहाड याने सुमारे १५६८ इ.स. मध्ये केलेले आक्रमण.</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-kalinga-gold/35">
+                            <strong class="text-kalinga-radiant">2. Sandy Foundation &amp; Saline Winds (वाळूची जमीन व खारे वारे):</strong>
+                            <span class="lang-en block mt-1 text-kalinga-sand">Ground subsidence beneath massive stone loads combined with sea-salt corrosion of iron clamps and Khondalite masonry.</span>
+                            <span class="lang-mr block mt-1 font-marathi text-kalinga-stone">रेताड किनारपट्टीच्या जमिनीवर पायाचा प्रचंड दबाव आणि खाऱ्या समुद्री वाऱ्यांमुळे दगड व लोखंडी सांध्यांची झालेली झीज.</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-kalinga-gold/35">
+                            <strong class="text-kalinga-radiant">3. Final Collapse (१८३७–१८४८ इ.स. पतन):</strong>
+                            <span class="lang-en block mt-1 text-kalinga-sand">The remaining upper spire of the main Vimana collapsed between 1837 and 1848 CE.</span>
+                            <span class="lang-mr block mt-1 font-marathi text-kalinga-stone">१८३७ ते १८४८ इ.स. दरम्यान मुख्य विमानाचा उर्वरित वरचा भाग कोसळला.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Interactive Conservation Timeline -->
+                <div class="lg:col-span-7">
+                    <div class="museum-card rounded-3xl p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-kalinga-gold/30">
+                            <h3 class="font-display text-xl font-bold text-white">
+                                <span class="lang-en">Chronicle of Conservation &amp; Engineering Revival</span>
+                                <span class="lang-mr block font-marathi text-lg text-kalinga-radiant">प्रमुख संवर्धन आणि पुनरुज्जीवन कार्ये</span>
+                            </h3>
+                        </div>
+
+                        <!-- Interactive Year Milestone Pills -->
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <button type="button" data-era="all" class="timeline-era-btn px-3 py-1.5 rounded-full bg-kalinga-gold text-obsidian-950 text-xs font-bold border border-kalinga-radiant cursor-pointer">
+                                All Eras
+                            </button>
+                            <button type="button" data-era="1903" class="timeline-era-btn px-3 py-1.5 rounded-full bg-obsidian-950 text-kalinga-sand text-xs font-bold border border-kalinga-gold/35 cursor-pointer">
+                                1903 CE
+                            </button>
+                            <button type="button" data-era="1906" class="timeline-era-btn px-3 py-1.5 rounded-full bg-obsidian-950 text-kalinga-sand text-xs font-bold border border-kalinga-gold/35 cursor-pointer">
+                                1906–1909 CE
+                            </button>
+                            <button type="button" data-era="1984" class="timeline-era-btn px-3 py-1.5 rounded-full bg-obsidian-950 text-kalinga-sand text-xs font-bold border border-kalinga-gold/35 cursor-pointer">
+                                1984 CE
+                            </button>
+                            <button type="button" data-era="2022" class="timeline-era-btn px-3 py-1.5 rounded-full bg-obsidian-950 text-kalinga-sand text-xs font-bold border border-kalinga-gold/35 cursor-pointer">
+                                2022–Present
+                            </button>
+                        </div>
+
+                        <div class="mt-6 space-y-6 relative before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-kalinga-gold">
+                            <div data-era-item="1903" class="timeline-item relative pl-10 p-3 rounded-2xl border border-transparent">
+                                <span class="absolute left-1.5 top-4 w-4 h-4 rounded-full bg-kalinga-crimson border-2 border-kalinga-radiant shadow"></span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-kalinga-radiant">1903 CE • १९०३ इ.स.</span>
+                                <h4 class="font-bold text-base text-white">
+                                    <span class="lang-en">Sand-Filling &amp; Sealing of Jagamohana</span>
+                                    <span class="lang-mr block font-marathi text-sm text-kalinga-radiant">जगमोहनमध्ये वाळू भरून चारही दरवाजे सील केले</span>
+                                </h4>
+                                <p class="lang-en mt-1 text-xs sm:text-sm text-kalinga-sand">
+                                    Ordered by Bengal Lt. Governor J. A. Bourdillon, the interior of the Jagamohana was filled with sand and its four doors sealed to prevent structural collapse.
+                                </p>
+                                <p class="lang-mr mt-1 font-marathi text-xs sm:text-sm text-kalinga-stone">
+                                    बंगालचे लेफ्टनंट गव्हर्नर जे. ए. बर्डिलन यांच्या आदेशानुसार जगमोहन कोसळण्यापासून वाचवण्यासाठी आतून वाळू भरून चारही दरवाजे बंद केले गेले.
+                                </p>
+                            </div>
+
+                            <div data-era-item="1906" class="timeline-item relative pl-10 p-3 rounded-2xl border border-transparent">
+                                <span class="absolute left-1.5 top-4 w-4 h-4 rounded-full bg-kalinga-copper border-2 border-kalinga-radiant shadow"></span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-kalinga-radiant">1906–1909 CE • १९०६–१९०९ इ.स.</span>
+                                <h4 class="font-bold text-base text-white">
+                                    <span class="lang-en">Coastal Shelterbelt &amp; Mayadevi Discovery</span>
+                                    <span class="lang-mr block font-marathi text-sm text-kalinga-radiant">किनारी वृक्षारोपण आणि मायादेवी मंदिराचा शोध</span>
+                                </h4>
+                                <p class="lang-en mt-1 text-xs sm:text-sm text-kalinga-sand">
+                                    Coastal tree plantations were planted to shield the temple from abrasive sand-laden winds; debris clearance uncovered the 11th-century Mayadevi Temple.
+                                </p>
+                                <p class="lang-mr mt-1 font-marathi text-xs sm:text-sm text-kalinga-stone">
+                                    समुद्री वाळूचे वारे रोखण्यासाठी किनारपट्टीवर वृक्षारोपण केले गेले आणि ढिगारा हटवताना ११ व्या शतकातील मायादेवी मंदिराचा शोध लागला.
+                                </p>
+                            </div>
+
+                            <div data-era-item="1984" class="timeline-item relative pl-10 p-3 rounded-2xl border border-transparent">
+                                <span class="absolute left-1.5 top-4 w-4 h-4 rounded-full bg-kalinga-gold border-2 border-white shadow"></span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-kalinga-radiant">1984 CE • १९८४ इ.स.</span>
+                                <h4 class="font-bold text-base text-white">
+                                    <span class="lang-en">UNESCO World Heritage Designation</span>
+                                    <span class="lang-mr block font-marathi text-sm text-kalinga-radiant">युनेस्को जागतिक वारसा स्थळ म्हणून घोषित</span>
+                                </h4>
+                                <p class="lang-en mt-1 text-xs sm:text-sm text-kalinga-sand">
+                                    Inscribed on the UNESCO World Heritage List as an incomparable masterpiece of Kalinga temple architecture.
+                                </p>
+                                <p class="lang-mr mt-1 font-marathi text-xs sm:text-sm text-kalinga-stone">
+                                    युनेस्को (UNESCO) द्वारे कोणार्क सूर्य मंदिराला जागतिक वारसा स्थळ म्हणून घोषित करण्यात आले.
+                                </p>
+                            </div>
+
+                            <div data-era-item="2022" class="timeline-item relative pl-10 p-3 rounded-2xl border border-transparent">
+                                <span class="absolute left-1.5 top-4 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow"></span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">2022 – Present • २०२२ – वर्तमान</span>
+                                <h4 class="font-bold text-base text-white">
+                                    <span class="lang-en">ASI Sand Extraction &amp; Stainless Steel Reinforcement</span>
+                                    <span class="lang-mr block font-marathi text-sm text-kalinga-radiant">१०० वर्षे जुनी वाळू काढणे आणि स्टेनलेस स्टील मजबुतीकरण</span>
+                                </h4>
+                                <p class="lang-en mt-1 text-xs sm:text-sm text-kalinga-sand">
+                                    The Archaeological Survey of India (ASI) initiated safe scientific extraction of the 100-year-old British-era sand fill alongside modern stainless-steel structural reinforcement.
+                                </p>
+                                <p class="lang-mr mt-1 font-marathi text-xs sm:text-sm text-kalinga-stone">
+                                    भारतीय पुरातत्व सर्वेक्षण (ASI) द्वारे जगमोहनमध्ये भरलेली १०० वर्षे जुनी वाळू सुरक्षितपणे काढण्याचे आणि स्टेनलेस स्टील बीमद्वारे मजबुतीकरणाचे कार्य सुरू.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: सांस्कृतिक महत्त्व आणि उत्सव -->
+    <section id="culture" class="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <blockquote class="rounded-3xl bg-gradient-to-r from-obsidian-900 via-[#1E140D] to-kalinga-crimson/85 text-parchment p-8 sm:p-12 border border-kalinga-gold/50 shadow-2xl text-center">
+            <div class="max-w-4xl mx-auto">
+                <p class="lang-en font-display text-xl sm:text-3xl font-semibold italic text-kalinga-radiant leading-relaxed">
+                    “Here the language of stone surpasses the language of man.”
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-lg sm:text-2xl font-semibold text-amber-100 leading-relaxed">
+                    “येथे दगडाची भाषा माणसाच्या भाषेपेक्षा श्रेष्ठ आहे.”
+                </p>
+                <footer class="mt-4 text-xs sm:text-sm uppercase tracking-[0.22em] text-kalinga-sand font-bold">
+                    — Rabindranath Tagore (नोबेल पुरस्कार विजेते रवींद्रनाथ टागोर)
+                </footer>
+            </div>
+        </blockquote>
+
+        <div class="mt-10 grid md:grid-cols-2 gap-8">
+            <div class="museum-card rounded-3xl p-6 sm:p-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-kalinga-radiant">
+                    <span class="lang-en">Living Cultural Traditions</span> <span class="lang-mr font-marathi">• कोणार्क नृत्य महोत्सव व चंद्रभागा मेळा</span>
+                </span>
+                <h3 class="mt-1.5 font-display text-xl font-bold text-white">
+                    <span class="lang-en">Konark Dance Festival &amp; Chandrabhaga Mela</span>
+                    <span class="lang-mr block font-marathi text-lg text-kalinga-radiant">शास्त्रीय नृत्य महोत्सव आणि चंद्रभागा यात्रा</span>
+                </h3>
+                <p class="lang-en mt-3 text-sm sm:text-base text-kalinga-sand leading-relaxed">
+                    Set against the illuminated stone chariot, the annual <strong class="text-white">Konark Dance Festival</strong> showcases Odissi and India's classical dance heritage, while the sacred <strong class="text-white">Chandrabhaga Mela</strong> every February attracts hundreds of thousands of devotees.
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm sm:text-base text-kalinga-stone leading-relaxed">
+                    मंदिराच्या भव्य पार्श्वभूमीवर आयोजित होणारा <strong class="text-white">कोणार्क नृत्य महोत्सव</strong> ओडिसी व इतर शास्त्रीय नृत्यांचे प्रमुख व्यासपीठ आहे, तर दरवर्षी फेब्रुवारीमध्ये भरणारा <strong class="text-white">चंद्रभागा मेळा</strong> लाखो भाविकांना आकर्षित करतो.
+                </p>
+            </div>
+
+            <div class="museum-card rounded-3xl p-6 sm:p-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-kalinga-radiant">
+                    <span class="lang-en">National &amp; Global Emblem</span> <span class="lang-mr font-marathi">• राष्ट्रीय आणि जागतिक प्रतीक</span>
+                </span>
+                <h3 class="mt-1.5 font-display text-xl font-bold text-white">
+                    <span class="lang-en">Indian ₹10 Currency Note &amp; 2023 G20 Presidency</span>
+                    <span class="lang-mr block font-marathi text-lg text-kalinga-radiant">₹१० चलनी नोट आणि २०२३ G20 शिखर परिषद</span>
+                </h3>
+                <p class="lang-en mt-3 text-sm sm:text-base text-kalinga-sand leading-relaxed">
+                    The Konark Wheel is featured on the reverse of India's <strong class="text-white">₹10 currency note</strong>, and during <strong class="text-white">India's 2023 G20 Presidency</strong>, a monumental replica of the Konark Chakra welcomed global leaders as an enduring emblem of India's ancient knowledge system.
+                </p>
+                <p class="lang-mr mt-2 font-marathi text-sm sm:text-base text-kalinga-stone leading-relaxed">
+                    भारत सरकारने जारी केलेल्या <strong class="text-white">₹१० च्या चलनी नोटेच्या</strong> मागील बाजूस कोणार्क चक्राला स्थान दिले आहे, तसेच <strong class="text-white">२०२३ मधील भारताच्या G20 अध्यक्षतेदरम्यान</strong> जागतिक नेत्यांच्या स्वागत स्थळी भारताच्या प्राचीन ज्ञान परंपरेचे प्रतीक म्हणून कोणार्क चक्राची प्रतिकृती प्रदर्शित करण्यात आली होती.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MONUMENTAL FOOTER WITH REQUIRED ATTRIBUTION -->
+    <footer class="bg-obsidian-950 text-parchment border-t border-kalinga-gold/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 font-display font-extrabold tracking-[0.2em] uppercase text-sm text-kalinga-radiant">
+                        <span>Indian knowledge system</span>
+                    </div>
+                    <p class="mt-1.5 text-xs text-kalinga-stone">
+                        Konark Sun Temple (<span class="font-marathi">कोणार्क सूर्य मंदिर</span>) • Architectural, Astronomical &amp; Cultural Heritage Exhibition
+                    </p>
+                </div>
+
+                <!-- Prominent Creator Attribution Badge -->
+                <div class="px-6 py-3 rounded-full bg-gradient-to-r from-kalinga-gold/20 via-kalinga-radiant/20 to-kalinga-gold/20 border border-kalinga-radiant/50 shadow-[0_0_25px_rgba(212,154,58,0.25)] text-center">
+                    <span class="font-display font-bold text-sm sm:text-base tracking-wider text-kalinga-radiant">
+                        created by Rushikesh Magar
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DEFENSIVE INTERACTIVE EXHIBITION LOGIC -->
+    <script>
+        (function () {
+            'use strict';
+
+            let currentLangMode = 'mix';
+            let currentTrianglePlace = 'konark';
+            let currentAxisKey = 'jagamohana';
+            let currentMeterIdx = 0;
+            let currentHotspotKey = 'hub';
+
+            const axisOrder = ['vimana', 'jagamohana', 'aruna', 'natamandira', 'bhogamandapa'];
+
+            // Crisp Inline Architectural SVG Data URIs if external image fails to load
+            const fallbackSvgs = {
+                temple: "data:image/svg+xml;utf8," + encodeURIComponent(
+                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                        <defs>
+                            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1E140D"/>
+                                <stop offset="100%" stop-color="#0E0A07"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="500" fill="url(#bg)"/>
+                        <circle cx="640" cy="120" r="55" fill="#F2C76E" opacity="0.22"/>
+                        <polygon points="220,360 360,130 500,360" fill="#8A4B24" stroke="#F2C76E" stroke-width="2"/>
+                        <rect x="160" y="360" width="440" height="55" rx="6" fill="#592E14" stroke="#D49A3A" stroke-width="2"/>
+                        <circle cx="240" cy="390" r="24" fill="#17110C" stroke="#F2C76E" stroke-width="2"/>
+                        <circle cx="360" cy="390" r="24" fill="#17110C" stroke="#F2C76E" stroke-width="2"/>
+                        <circle cx="480" cy="390" r="24" fill="#17110C" stroke="#F2C76E" stroke-width="2"/>
+                        <text x="400" y="458" text-anchor="middle" fill="#F2C76E" font-family="serif" font-size="20" font-weight="bold">KONARK SUN TEMPLE • JAGAMOHANA</text>
+                    </svg>`
+                ),
+                elevation: "data:image/svg+xml;utf8," + encodeURIComponent(
+                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420">
+                        <rect width="1000" height="420" fill="#140E0A"/>
+                        <line x1="60" y1="330" x2="940" y2="330" stroke="#D49A3A" stroke-width="3"/>
+                        <polygon points="110,330 200,80 290,330" fill="none" stroke="#F2C76E" stroke-width="2" stroke-dasharray="6 4"/>
+                        <polygon points="320,330 430,165 540,330" fill="#7D421F" stroke="#F2C76E" stroke-width="2"/>
+                        <rect x="595" y="220" width="135" height="110" fill="#5E3016" stroke="#D49A3A" stroke-width="2"/>
+                        <rect x="765" y="245" width="120" height="85" fill="#4A2510" stroke="#D49A3A" stroke-width="2"/>
+                        <text x="500" y="52" text-anchor="middle" fill="#F2C76E" font-family="serif" font-size="20" font-weight="bold">EAST-WEST AXIAL ELEVATION (VIMANA • JAGAMOHANA • NATAMANDIRA • BHOGAMANDAPA)</text>
+                    </svg>`
+                ),
+                wheel: "data:image/svg+xml;utf8," + encodeURIComponent(
+                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+                        <defs>
+                            <radialGradient id="stoneWheelBg" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="#2B1A10"/>
+                                <stop offset="100%" stop-color="#0E0A07"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="600" fill="url(#stoneWheelBg)"/>
+                        <circle cx="400" cy="295" r="225" fill="#7D4422" stroke="#F2C76E" stroke-width="6"/>
+                        <circle cx="400" cy="295" r="190" fill="#1A110B" stroke="#D49A3A" stroke-width="4"/>
+                        <g stroke="#F2C76E" stroke-width="10">
+                            <line x1="400" y1="105" x2="400" y2="485"/>
+                            <line x1="210" y1="295" x2="590" y2="295"/>
+                            <line x1="266" y1="161" x2="534" y2="429"/>
+                            <line x1="534" y1="161" x2="266" y2="429"/>
+                        </g>
+                        <g stroke="#B85D38" stroke-width="4">
+                            <line x1="327" y1="119" x2="473" y2="471"/>
+                            <line x1="473" y1="119" x2="327" y2="471"/>
+                            <line x1="224" y1="222" x2="576" y2="368"/>
+                            <line x1="576" y1="222" x2="224" y2="368"/>
+                        </g>
+                        <circle cx="400" cy="295" r="46" fill="#A8552A" stroke="#F2C76E" stroke-width="4"/>
+                        <circle cx="400" cy="295" r="18" fill="#0E0A07" stroke="#FDE68A" stroke-width="2"/>
+                        <text x="400" y="562" text-anchor="middle" fill="#F2C76E" font-family="serif" font-size="20" font-weight="bold">CARVED KHONDALITE CHARIOT SUNDIAL WHEEL (Ø 2.97m – 3.70m)</text>
+                    </svg>`
+                )
+            };
+
+            function attachImageFallbacks() {
+                document.querySelectorAll('img.fallback-img').forEach(function (img) {
+                    img.addEventListener('error', function () {
+                        const secondary = img.getAttribute('data-secondary-src');
+                        if (secondary && !img.dataset.triedSecondary) {
+                            img.dataset.triedSecondary = '1';
+                            img.src = secondary;
+                            return;
+                        }
+                        const type = img.getAttribute('data-fallback-svg') || 'temple';
+                        if (fallbackSvgs[type] && img.src !== fallbackSvgs[type]) {
+                            img.src = fallbackSvgs[type];
+                        }
+                    });
+                });
+            }
+
+            // 1. Live Language Switcher
+            function setLanguageMode(mode) {
+                currentLangMode = mode;
+                document.body.classList.remove('mode-mix', 'mode-en', 'mode-mr');
+                document.body.classList.add('mode-' + mode);
+
+                ['mix', 'en', 'mr'].forEach(function (m) {
+                    const btn = document.getElementById('lang-' + m);
+                    if (!btn) return;
+                    if (m === mode) {
+                        btn.className = 'lang-switch-btn px-3.5 py-1 rounded-full bg-kalinga-gold text-obsidian-950 font-bold cursor-pointer' + (m === 'mr' ? ' font-marathi' : '');
+                    } else {
+                        btn.className = 'lang-switch-btn px-3.5 py-1 rounded-full text-kalinga-sand hover:text-white cursor-pointer' + (m === 'mr' ? ' font-marathi' : '');
+                    }
+                });
+
+                selectTriangleNode(currentTrianglePlace);
+                selectAxisPart(currentAxisKey, false);
+                selectMeter(currentMeterIdx);
+                selectWheelHotspot(currentHotspotKey);
+                const slider = document.getElementById('sunTimeSlider');
+                if (slider) {
+                    updateSundial(parseInt(slider.value, 10) || 540);
+                }
+            }
+
+            function formatBilingual(enHtml, mrHtml) {
+                if (currentLangMode === 'en') return '<div>' + enHtml + '</div>';
+                if (currentLangMode === 'mr') return '<div class="font-marathi">' + mrHtml + '</div>';
+                return '<div>' + enHtml + '</div><div class="font-marathi mt-1.5 text-amber-200/90">' + mrHtml + '</div>';
+            }
+
+            // 2. Smooth Section Navigation with Sticky Header Offset
+            function jumpToSection(targetId) {
+                const target = document.getElementById(targetId);
+                if (!target) return;
+                const header = document.getElementById('topHeader');
+                const offset = header ? header.offsetHeight + 12 : 110;
+                const topPos = target.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+
+                const mobileDrawer = document.getElementById('mobileNavDrawer');
+                const mobileBtn = document.getElementById('mobileMenuBtn');
+                if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+                    mobileDrawer.classList.add('hidden');
+                    if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            // 3. Golden Triangle Interactive Map
+            const triangleInfo = {
+                konark: {
+                    en: "<strong class='text-kalinga-radiant'>Konark Sun Temple (Arkakshetra):</strong> Located 35 km northeast of Puri and 65 km southeast of Bhubaneswar on the Bay of Bengal coast, anchoring the eastern vertex of Odisha's Golden Triangle.",
+                    mr: "<strong class='text-kalinga-radiant'>कोणार्क सूर्य मंदिर (अर्कक्षेत्र):</strong> पुरीपासून ३५ किमी ईशान्येस आणि भुवनेश्वरपासून ६५ किमी आग्नेयेस बंगालच्या उपसागराच्या किनाऱ्यावर स्थित ओडिशाच्या सुवर्ण त्रिकोणाचे प्रमुख केंद्र."
+                },
+                puri: {
+                    en: "<strong class='text-kalinga-radiant'>Puri Jagannath Temple ('White Pagoda'):</strong> Located ~35 km southwest of Konark; houses the 10.26m Aruna Stambha relocated from Konark in the late 18th century.",
+                    mr: "<strong class='text-kalinga-radiant'>पुरीचे जगन्नाथ मंदिर ('व्हाईट पॅगोडा'):</strong> कोणार्कपासून सुमारे ३५ किमी नैऋत्येस स्थित; १८ व्या शतकाच्या उत्तरार्धात कोणार्कमधून आणलेला १०.२६ मी. उंच अरुण स्तंभ येथे स्थापित आहे."
+                },
+                bhubaneswar: {
+                    en: "<strong class='text-kalinga-radiant'>Bhubaneswar Lingaraj Temple:</strong> Located ~65 km northwest of Konark; represents the pinnacle of Kalinga Rekha Deul architecture alongside Puri and Konark.",
+                    mr: "<strong class='text-kalinga-radiant'>भुवनेश्वरचे लिंगराज मंदिर:</strong> कोणार्कपासून सुमारे ६५ किमी वायव्येस स्थित; पुरी आणि कोणार्कसह कलिंग स्थापत्यकलेचे सर्वोच्च शिखर."
+                }
+            };
+
+            function selectTriangleNode(place) {
+                currentTrianglePlace = triangleInfo[place] ? place : 'konark';
+                const box = document.getElementById('triangleInfoBox');
+                const item = triangleInfo[currentTrianglePlace];
+                if (box && item) {
+                    box.innerHTML = formatBilingual(item.en, item.mr);
+                }
+
+                ['konark', 'puri', 'bhubaneswar'].forEach(function (city) {
+                    const btn = document.getElementById('tri-btn-' + city);
+                    const ring = document.getElementById('tri-ring-' + city);
+                    if (btn) {
+                        if (city === currentTrianglePlace) {
+                            btn.className = 'triangle-btn px-2.5 py-2 rounded-xl bg-kalinga-gold text-obsidian-950 font-bold text-xs border border-kalinga-radiant cursor-pointer';
+                        } else {
+                            btn.className = 'triangle-btn px-2.5 py-2 rounded-xl bg-obsidian-950 text-kalinga-sand font-bold text-xs border border-kalinga-gold/35 cursor-pointer';
+                        }
+                    }
+                    if (ring) {
+                        ring.setAttribute('opacity', city === currentTrianglePlace ? '0.45' : '0');
+                    }
+                });
+            }
+
+            // 4. East-West Axial Blueprint Data
+            const axisData = {
+                vimana: {
+                    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg",
+                    captionEn: "Vimana Sanctum Plinth & Surviving Jagamohana Tower",
+                    captionMr: "विमान (मूळ गर्भगृह चबुतरा) आणि जगमोहन शिखर",
+                    titleEn: "Vimana (Rekha Deul) — Main Sanctum",
+                    titleMr: "विमान (रेखा देउल) — मूळ गर्भगृह",
+                    badgeEn: "Original Sanctum (~70m • Collapsed 1837–1848 CE)",
+                    badgeMr: "मूळ गर्भगृह (~७० मी. • १९ व्या शतकात ध्वस्त)",
+                    descEn: "The towering curvilinear main sanctum (Rekha Deul) that originally stood ~70 meters high, enshrining the principal image of Surya Dev. Weakened by coastal subsidence, saline wind erosion of Khondalite stone and iron clamps, and the 1568 CE raid, its remaining upper tower collapsed between 1837 and 1848 CE.",
+                    descMr: "सुमारे ७० मीटर उंचीचे हे मूळ गर्भगृह (रेखा देउल) होते, ज्यात सूर्यदेवाची मुख्य मूर्ती विराजमान होती. १५६८ चे आक्रमण, रेताड जमिनीचा दबाव आणि खाऱ्या समुद्री वाऱ्यांमुळे १८३७ ते १८४८ इ.स. दरम्यान याचा वरचा भाग कोसळला."
+                },
+                jagamohana: {
+                    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg",
+                    captionEn: "Jagamohana (Pidha Deula) • 39m Tiered Assembly Hall",
+                    captionMr: "जगमोहन (पीढ देउल) • ३९ मी. उंचीचा मुख्य सभा मंडप",
+                    titleEn: "Jagamohana (Pidha Deul) — Assembly Hall",
+                    titleMr: "जगमोहन (पीढ देउल) — मुखशाला / सभा मंडप",
+                    badgeEn: "Extant Main Structure (~39 Meters)",
+                    badgeMr: "सध्या सुरक्षित मुख्य ढाचा (~३९ मी.)",
+                    descEn: "The monumental assembly hall (Mukhshala) built in the tiered pyramidal Pidha Deul style, standing approximately 39 meters high. Its three-tiered roof features life-size celestial musicians playing the Veena, Mardala, and Kartala. Sealed with sand in 1903 CE to prevent collapse, it is currently undergoing scientific ASI sand extraction and stainless-steel structural reinforcement.",
+                    descMr: "पिरॅमिडसारख्या तीन-स्तरीय छतासह (पीढ देउल) सुमारे ३९ मीटर उंचीची ही भव्य मुखशाला आजही सुरक्षित आहे. १९०३ मध्ये याच्या रक्षणासाठी आत वाळू भरली गेली होती, जी सध्या भारतीय पुरातत्व सर्वेक्षण (ASI) द्वारे सुरक्षितपणे काढून स्टेनलेस स्टील बीमने मजबुतीकरण केले जात आहे."
+                },
+                aruna: {
+                    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg",
+                    captionEn: "Eastern Courtyard Axis • Original Pedestal Site of Aruna Stambha",
+                    captionMr: "पूर्व प्रांगण अक्ष • अरुण स्तंभाचे मूळ स्थान",
+                    titleEn: "Aruna Stambha — Original Courtyard Site",
+                    titleMr: "अरुण स्तंभाचे मूळ स्थान",
+                    badgeEn: "10.26m (33 ft 8 in) Monolithic Chlorite Pillar",
+                    badgeMr: "१०.२६ मी. (३३ फूट ८ इंच) एकाश्म क्लोराइट स्तंभ",
+                    descEn: "Originally standing in the courtyard before the eastern entrance of the Jagamohana, this 10.26-meter monolithic Chlorite pillar crowned by Aruna (Surya's charioteer) was relocated in the late 18th century by Maratha rulers to the Lion's Gate (Singhadwara) of Jagannath Temple, Puri.",
+                    descMr: "सूर्यदेवाचा सारथी अरुण याची प्रतिमा असलेला हा १०.२६ मीटर उंच एकाश्म क्लोराइट स्तंभ मूलतः कोणार्कच्या पूर्व प्रवेशद्वारासमोर होता. १८ व्या शतकाच्या उत्तरार्धात मराठा शासकांनी तो पुरीच्या जगन्नाथ मंदिराच्या सिंहद्वारावर स्थापित केला."
+                },
+                natamandira: {
+                    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg",
+                    captionEn: "Natamandira • Sculpted Pillared Dance Pavilion",
+                    captionMr: "नट मंदिर • कोरीव खांबांचा छतविरहित नृत्य मंडप",
+                    titleEn: "Nata Mandapa — Roofless Dance Pavilion",
+                    titleMr: "नट मंदिर — नृत्य मंडप (छतविरहित)",
+                    badgeEn: "Raised on High Sculpted Plinth",
+                    badgeMr: "उंच नक्षीदार चबुतऱ्यावर स्थित",
+                    descEn: "Raised on an intricately sculpted platform facing the Jagamohana, this open, roofless pavilion served as the sacred stage for classical ritual dance and musical offerings dedicated to Surya Dev.",
+                    descMr: "जगमोहनसमोर उंच आणि नक्षीदार चबुतऱ्यावर उभारलेला हा छतविरहित नृत्य मंडप सूर्यदेवाच्या उपासनेसाठी शास्त्रीय नृत्य व संगीताचे पवित्र व्यासपीठ होते."
+                },
+                bhogamandapa: {
+                    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Konark_Sun_Temple_Wheel.jpg/1024px-Konark_Sun_Temple_Wheel.jpg",
+                    captionEn: "Bhogamandapa & Eastern Chariot Plinth Masonry",
+                    captionMr: "भोग मंडप आणि पूर्व रथ चबुतऱ्याचे कोरीव अवशेष",
+                    titleEn: "Bhoga Mandapa — Hall of Sacred Offerings",
+                    titleMr: "भोग मंडप — नैवेद्य आणि भोजन कक्ष",
+                    badgeEn: "Eastern Hall of Ritual Consecration",
+                    badgeMr: "पूर्वेकडील नैवेद्य कक्षाचे अवशेष",
+                    descEn: "Positioned at the easternmost end of the solar axis, the Bhoga Mandapa functioned as the ceremonial hall where sacred daily food offerings (Naivedya) were consecrated.",
+                    descMr: "पूर्व-पश्चिम अक्षाच्या सर्वात पूर्वेकडील टोकावर असलेला हा मंडप देवाला दररोज नैवेद्य आणि महाप्रसाद अर्पण करण्यासाठी वापरला जात असे."
+                }
+            };
+
+            function selectAxisPart(key, shouldScroll) {
+                if (!axisData[key]) return;
+                currentAxisKey = key;
+                const data = axisData[key];
+
+                document.querySelectorAll('.axis-btn').forEach(function (btn) {
+                    btn.className = 'axis-btn axis-select-trigger text-left p-4 rounded-2xl border border-kalinga-gold/35 bg-obsidian-950 cursor-pointer';
+                    const divs = btn.querySelectorAll('div');
+                    if (divs[2]) divs[2].className = 'font-marathi text-xs text-kalinga-stone';
+                });
+
+                const activeBtn = document.getElementById('btn-' + key);
+                if (activeBtn) {
+                    activeBtn.className = 'axis-btn axis-select-trigger text-left p-4 rounded-2xl border-2 border-kalinga-radiant bg-gradient-to-br from-kalinga-gold/25 to-obsidian-950 cursor-pointer';
+                    const divs = activeBtn.querySelectorAll('div');
+                    if (divs[2]) divs[2].className = 'font-marathi text-xs text-kalinga-sand';
+                }
+
+                const imgEl = document.getElementById('axisStageImage');
+                if (imgEl && data.img) {
+                    imgEl.src = data.img;
+                    imgEl.alt = data.titleEn;
+                }
+
+                const capEl = document.getElementById('axisImageCaption');
+                if (capEl) {
+                    capEl.textContent = currentLangMode === 'mr' ? data.captionMr : (currentLangMode === 'en' ? data.captionEn : data.captionEn + ' • ' + data.captionMr);
+                }
+
+                const titleEl = document.getElementById('axisTitle');
+                if (titleEl) {
+                    if (currentLangMode === 'en') titleEl.innerHTML = data.titleEn;
+                    else if (currentLangMode === 'mr') titleEl.innerHTML = '<span class="font-marathi">' + data.titleMr + '</span>';
+                    else titleEl.innerHTML = data.titleEn + ' <span class="font-marathi text-kalinga-radiant text-base block sm:inline sm:ml-2">(' + data.titleMr + ')</span>';
+                }
+
+                const badgeEl = document.getElementById('axisBadge');
+                if (badgeEl) {
+                    badgeEl.textContent = currentLangMode === 'mr' ? data.badgeMr : (currentLangMode === 'en' ? data.badgeEn : data.badgeEn + ' • ' + data.badgeMr);
+                }
+
+                const descEl = document.getElementById('axisDescription');
+                if (descEl) {
+                    if (currentLangMode === 'en') descEl.innerHTML = '<p>' + data.descEn + '</p>';
+                    else if (currentLangMode === 'mr') descEl.innerHTML = '<p class="font-marathi text-kalinga-stone">' + data.descMr + '</p>';
+                    else descEl.innerHTML = '<p>' + data.descEn + '</p><p class="font-marathi text-kalinga-stone">' + data.descMr + '</p>';
+                }
+            // 6. Interactive Hotspots for Carved Khondalite Chariot Sundial Wheel Photograph
+            const wheelHotspotData = {
+                hub: {
+                    en: "<strong class='text-kalinga-radiant'>1. Khondalite Bas-Relief Hub Medallion (Gnomon Axle):</strong> The projecting central boss acts as the sundial's gnomon. Placing a stylus or finger at the center casts a crisp shadow radially outward across the spokes onto the outer rim.",
+                    mr: "<strong class='text-kalinga-radiant'>१. मध्यवर्ती कोरीव चक्र (शंकू / अक्ष):</strong> चाकाचा मध्यभाग सूर्यघड्याळाचा 'शंकू' (Gnomon) म्हणून काम करतो. येथे काठी ठेवल्यास तिची सावली आऱ्यांवरून बाहेरील कडेवर पडते."
+                },
+                major: {
+                    en: "<strong class='text-kalinga-radiant'>2. Eight Major Spokes (8 Prahars of 3 Hours Each):</strong> Thick, richly carved medallions divide the 24-hour solar day into 8 Vedic <em>Prahars</em> (each lasting exactly 3 hours = 45° angular interval).",
+                    mr: "<strong class='text-kalinga-radiant'>२. आठ मुख्य आरे (३ तासांचे ८ प्रहर):</strong> कोरीव पदके असलेले हे आठ जाड आरे २४ तासांच्या दिवसाचे ८ वैदिक 'प्रहर' (प्रत्येकी ३ तास) दर्शवतात."
+                },
+                minor: {
+                    en: "<strong class='text-kalinga-radiant'>3. Eight Minor Spokes (90-Minute Half-Prahars):</strong> Slender ornamental spokes bisect every major spoke pair, subdividing each 3-hour Prahar into 90-minute (1.5-hour) intervals.",
+                    mr: "<strong class='text-kalinga-radiant'>३. आठ सूक्ष्म आरे (९० मिनिटांचे अंतर):</strong> मुख्य आऱ्यांच्या मध्यभागी असलेले आठ पातळ आरे प्रत्येक ३ तासांच्या प्रहराचे ९० मिनिटांच्या (दीड तासाच्या) भागांत विभाजन करतात."
+                },
+                beads: {
+                    en: "<strong class='text-kalinga-radiant'>4. Perimeter Beaded Studs (3-Minute Solar Precision):</strong> Along the outer rim between every major and minor spoke sit 30 carved stone beads—each bead equals exactly 3 minutes of solar time (30 beads × 3 min = 90 min).",
+                    mr: "<strong class='text-kalinga-radiant'>४. बाहेरील कडेवरील ३० कोरीव मणी (३ मिनिटांची अचूकता):</strong> मुख्य आणि सूक्ष्म आऱ्यांच्या दरम्यान कडेवर ३० कोरीव दगडी मणी आहेत; प्रत्येक मणी अचूक ३ मिनिटांचा काळ मोजतो (३० × ३ = ९० मिनिटे)."
+                }
+            };
+
+            function selectWheelHotspot(key) {
+                if (!wheelHotspotData[key]) return;
+                currentHotspotKey = key;
+
+                ['hub', 'major', 'minor', 'beads'].forEach(function (k) {
+                    const pin = document.getElementById('hotspot-pin-' + k);
+                    const tab = document.getElementById('hotspot-tab-' + k);
+                    if (pin) {
+                        if (k === key) {
+                            pin.className = 'wheel-hotspot-pin absolute w-8 h-8 rounded-full bg-kalinga-gold text-obsidian-950 font-display font-black text-xs border-2 border-white shadow-[0_0_16px_rgba(242,199,110,0.95)] flex items-center justify-center cursor-pointer z-10 ' +
+                                (k === 'hub' ? 'top-[48%] left-[49%] -translate-x-1/2 -translate-y-1/2' :
+                                 k === 'major' ? 'top-[28%] left-[63%] -translate-x-1/2 -translate-y-1/2' :
+                                 k === 'minor' ? 'top-[66%] left-[67%] -translate-x-1/2 -translate-y-1/2' :
+                                 'top-[17%] left-[44%] -translate-x-1/2 -translate-y-1/2');
+                        } else {
+                            pin.className = 'wheel-hotspot-pin absolute w-8 h-8 rounded-full bg-obsidian-950/90 text-kalinga-radiant font-display font-black text-xs border-2 border-kalinga-radiant shadow-lg flex items-center justify-center cursor-pointer z-10 ' +
+                                (k === 'hub' ? 'top-[48%] left-[49%] -translate-x-1/2 -translate-y-1/2' :
+                                 k === 'major' ? 'top-[28%] left-[63%] -translate-x-1/2 -translate-y-1/2' :
+                                 k === 'minor' ? 'top-[66%] left-[67%] -translate-x-1/2 -translate-y-1/2' :
+                                 'top-[17%] left-[44%] -translate-x-1/2 -translate-y-1/2');
+                        }
+                    }
+                    if (tab) {
+                        const subSpan = tab.querySelector('span');
+                        if (k === key) {
+                            tab.className = 'wheel-hotspot-tab px-2 py-1.5 rounded-lg bg-kalinga-gold text-obsidian-950 font-bold border border-white text-left cursor-pointer';
+                            if (subSpan) subSpan.className = 'block font-marathi font-normal';
+                        } else {
+                            tab.className = 'wheel-hotspot-tab px-2 py-1.5 rounded-lg bg-obsidian-950/90 text-kalinga-sand font-bold border border-kalinga-gold/45 text-left cursor-pointer';
+                            if (subSpan) subSpan.className = 'block font-marathi font-normal text-kalinga-stone';
+                        }
+                    }
+                });
+
+                const detailBox = document.getElementById('wheelHotspotDetail');
+                const item = wheelHotspotData[key];
+                if (detailBox && item) {
+                    detailBox.innerHTML = formatBilingual(item.en, item.mr);
+                }
+            }
+
+            // 7. Build Intricate 16-Spoke & Beaded SVG Konark Wheel
+            function buildKonarkWheel() {
+                const group = document.getElementById('wheelSpokesGroup');
+                if (!group) return;
+                group.innerHTML = '';
+                const cx = 170, cy = 170;
+
+                for (let i = 0; i < 16; i++) {
+                    const angleDeg = i * 22.5;
+                    const rad = (angleDeg - 90) * (Math.PI / 180);
+                    const isMajor = i % 2 === 0;
+
+                    const x1 = cx + Math.cos(rad) * 30;
+                    const y1 = cy + Math.sin(rad) * 30;
+                    const x2 = cx + Math.cos(rad) * 134;
+                    const y2 = cy + Math.sin(rad) * 134;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', x1);
+                    line.setAttribute('y1', y1);
+                    line.setAttribute('x2', x2);
+                    line.setAttribute('y2', y2);
+                    line.setAttribute('stroke', isMajor ? '#F2C76E' : '#B85D38');
+                    line.setAttribute('stroke-width', isMajor ? '6.5' : '2.8');
+                    group.appendChild(line);
+
+                    if (isMajor) {
+                        const mx = cx + Math.cos(rad) * 82;
+                        const my = cy + Math.sin(rad) * 82;
+                        const medallion = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                        medallion.setAttribute('cx', mx);
+                        medallion.setAttribute('cy', my);
+                        medallion.setAttribute('r', '7.5');
+                        medallion.setAttribute('fill', '#6E3A1E');
+                        medallion.setAttribute('stroke', '#F2C76E');
+                        medallion.setAttribute('stroke-width', '1.6');
+                        group.appendChild(medallion);
+                    }
+                }
+
+                for (let b = 0; b < 60; b++) {
+                    const angleRad = (b * 6 - 90) * (Math.PI / 180);
+                    const bx = cx + Math.cos(angleRad) * 145;
+                    const by = cy + Math.sin(angleRad) * 145;
+                    const bead = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    bead.setAttribute('cx', bx);
+                    bead.setAttribute('cy', by);
+                    bead.setAttribute('r', b % 5 === 0 ? '2.8' : '1.6');
+                    bead.setAttribute('fill', b % 5 === 0 ? '#FFFBEB' : '#F2C76E');
+                    group.appendChild(bead);
+                }
+            }
+
+            // 7. Sundial Shadow Calculation & Current Time Sync
+            function updateSundial(minutesFromMidnight) {
+                const safeMinutes = Math.min(1080, Math.max(360, Number(minutesFromMidnight) || 540));
+                const hrs24 = Math.floor(safeMinutes / 60);
+                const mins = safeMinutes % 60;
+                const period = hrs24 >= 12 ? 'PM' : 'AM';
+                const hrs12 = hrs24 % 12 === 0 ? 12 : hrs24 % 12;
+
+                const timeStr = String(hrs12).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ' ' + period;
+                const displayEl = document.getElementById('solarTimeDisplay');
+                if (displayEl) displayEl.textContent = timeStr;
+
+                // Traditional Indian Ghatika readout (1 Ghatika = 24 minutes from 06:00 AM sunrise)
+                const minsSinceSunrise = Math.max(0, safeMinutes - 360);
+                const ghatikas = (minsSinceSunrise / 24).toFixed(1);
+                const ghatikaEl = document.getElementById('ghatikaReadout');
+                if (ghatikaEl) {
+                    if (currentLangMode === 'en') {
+                        ghatikaEl.textContent = ghatikas + ' Vedic Ghatikas since 06:00 AM Sunrise';
+                    } else if (currentLangMode === 'mr') {
+                        ghatikaEl.innerHTML = '<span class="font-marathi">सूर्योदयानंतर ' + ghatikas + ' वैदिक घटिका</span>';
+                    } else {
+                        ghatikaEl.innerHTML = ghatikas + ' Ghatikas since Sunrise • <span class="font-marathi">' + ghatikas + ' घटिका</span>';
+                    }
+                }
+
+                const angle = ((safeMinutes - 720) / 360) * 90;
+                const shadowGroup = document.getElementById('shadowGroup');
+                if (shadowGroup) {
+                    shadowGroup.setAttribute('transform', 'rotate(' + angle.toFixed(1) + ' 170 170)');
+                }
+
+                let praharEn = 'Prahar 1 • Pratah (Morning)';
+                let praharMr = 'प्रहर १ • प्रातःकाळ';
+                if (safeMinutes >= 540 && safeMinutes < 720) {
+                    praharEn = 'Prahar 2 • Purvahna (Forenoon)';
+                    praharMr = 'प्रहर २ • पूर्वाण्ह';
+                } else if (safeMinutes >= 720 && safeMinutes < 900) {
+                    praharEn = 'Prahar 3 • Madhyahna (Afternoon)';
+                    praharMr = 'प्रहर ३ • मध्यान्ह';
+                } else if (safeMinutes >= 900) {
+                    praharEn = 'Prahar 4 • Sayahna (Evening)';
+                    praharMr = 'प्रहर ४ • सायंकाळ';
+                }
+
+                const badgeEl = document.getElementById('praharBadge');
+                if (badgeEl) {
+                    badgeEl.textContent = currentLangMode === 'mr' ? praharMr : (currentLangMode === 'en' ? praharEn : praharEn + ' | ' + praharMr);
+                }
+
+                const noteEn = mins % 3 === 0
+                    ? 'Shadow aligns directly with a carved rim bead (' + timeStr + ' solar precision).'
+                    : 'Shadow falls between adjacent rim beads (~3-minute sundial graduation).';
+                const noteMr = mins % 3 === 0
+                    ? 'सावली थेट कडेवरील कोरीव मण्यावर स्थिरावली आहे (' + timeStr + ' अचूक सूर्यवेळ).'
+                    : 'सावली दोन मण्यांच्या दरम्यान आहे (~३ मिनिटांचे अचूक अंतर).';
+
+                const noteEl = document.getElementById('solarTimeNote');
+                if (noteEl) {
+                    if (currentLangMode === 'en') noteEl.innerHTML = noteEn;
+                    else if (currentLangMode === 'mr') noteEl.innerHTML = '<span class="font-marathi">' + noteMr + '</span>';
+                    else noteEl.innerHTML = noteEn + ' <span class="block font-marathi text-kalinga-stone mt-0.5">' + noteMr + '</span>';
+                }
+
+                document.querySelectorAll('.sundial-preset-btn').forEach(function (btn) {
+                    const presetMins = parseInt(btn.getAttribute('data-minutes'), 10);
+                    if (presetMins === safeMinutes) {
+                        btn.className = 'sundial-preset-btn px-2.5 py-1.5 rounded-lg bg-kalinga-gold text-obsidian-950 border border-kalinga-radiant text-[11px] font-bold cursor-pointer';
+                    } else {
+                        btn.className = 'sundial-preset-btn px-2.5 py-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-800 border border-kalinga-gold/35 text-[11px] font-bold text-kalinga-sand cursor-pointer';
+                    }
+                });
+            }
+
+            function syncCurrentTime() {
+                const now = new Date();
+                let totalMins = now.getHours() * 60 + now.getMinutes();
+                if (totalMins < 360) totalMins = 360;
+                if (totalMins > 1080) totalMins = 1080;
+                const slider = document.getElementById('sunTimeSlider');
+                if (slider) {
+                    slider.value = totalMins;
+                }
+                updateSundial(totalMins);
+            }
+
+            // 8. Filterable Sculpture Gallery
+            function filterSculptures(category) {
+                document.querySelectorAll('.sculp-filter').forEach(function (btn) {
+                    btn.className = 'sculp-filter px-4 py-2 rounded-full bg-obsidian-900 text-kalinga-sand border border-kalinga-gold/40 cursor-pointer';
+                });
+                const active = document.getElementById('filter-' + category);
+                if (active) {
+                    active.className = 'sculp-filter px-4 py-2 rounded-full bg-kalinga-gold text-obsidian-950 border border-kalinga-radiant cursor-pointer';
+                }
+
+                document.querySelectorAll('.sculp-card').forEach(function (card) {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // 9. Interactive Conservation Timeline Filter/Highlight
+            function selectTimelineEra(era) {
+                document.querySelectorAll('.timeline-era-btn').forEach(function (btn) {
+                    if (btn.getAttribute('data-era') === era) {
+                        btn.className = 'timeline-era-btn px-3 py-1.5 rounded-full bg-kalinga-gold text-obsidian-950 text-xs font-bold border border-kalinga-radiant cursor-pointer';
+                    } else {
+                        btn.className = 'timeline-era-btn px-3 py-1.5 rounded-full bg-obsidian-950 text-kalinga-sand text-xs font-bold border border-kalinga-gold/35 cursor-pointer';
+                    }
+                });
+
+                document.querySelectorAll('.timeline-item').forEach(function (item) {
+                    const itemEra = item.getAttribute('data-era-item');
+                    if (era === 'all') {
+                        item.style.display = 'block';
+                        item.className = 'timeline-item relative pl-10 p-3 rounded-2xl border border-transparent';
+                    } else if (itemEra === era) {
+                        item.style.display = 'block';
+                        item.className = 'timeline-item relative pl-10 p-3 rounded-2xl bg-obsidian-950/90 border border-kalinga-radiant/50';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+
+            function initApp() {
+                attachImageFallbacks();
+                buildKonarkWheel();
+                selectTriangleNode('konark');
+                selectAxisPart('jagamohana', false);
+                selectMeter(0);
+                selectWheelHotspot('hub');
+                filterSculptures('all');
+                selectTimelineEra('all');
+
+                // Carved Khondalite Wheel Hotspot Pins & Tabs
+                document.querySelectorAll('.wheel-hotspot-pin, .wheel-hotspot-tab').forEach(function (el) {
+                    el.addEventListener('click', function () {
+                        const key = el.getAttribute('data-hotspot');
+                        if (key) selectWheelHotspot(key);
+                    });
+                });
+
+                // Language Switcher Buttons
+                document.querySelectorAll('.lang-switch-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const mode = btn.getAttribute('data-lang');
+                        if (mode) setLanguageMode(mode);
+                    });
+                });
+
+                // Navigation & Jump Links
+                document.querySelectorAll('.nav-jump-link').forEach(function (link) {
+                    link.addEventListener('click', function (e) {
+                        const targetId = link.getAttribute('data-scroll-target');
+                        if (targetId && document.getElementById(targetId)) {
+                            e.preventDefault();
+                            jumpToSection(targetId);
+                        }
+                    });
+                });
+
+                // Mobile Menu Toggle
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+                if (mobileMenuBtn && mobileNavDrawer) {
+                    mobileMenuBtn.addEventListener('click', function () {
+                        const isHidden = mobileNavDrawer.classList.contains('hidden');
+                        mobileNavDrawer.classList.toggle('hidden', !isHidden);
+                        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+                    });
+                }
+
+                // Golden Triangle Buttons & SVG Nodes
+                document.querySelectorAll('.triangle-btn, .triangle-svg-node').forEach(function (el) {
+                    el.addEventListener('click', function () {
+                        const place = el.getAttribute('data-triangle');
+                        if (place) selectTriangleNode(place);
+                    });
+                });
+
+                // Axial Stage Buttons & Panorama Callout Buttons
+                document.querySelectorAll('.axis-select-trigger').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const axisKey = btn.getAttribute('data-axis');
+                        const isPanoramaCallout = !btn.classList.contains('axis-btn');
+                        if (axisKey) selectAxisPart(axisKey, isPanoramaCallout);
+                    });
+                });
+
+                // Axial Prev / Next Buttons
+                const prevBtn = document.getElementById('axisPrevBtn');
+                const nextBtn = document.getElementById('axisNextBtn');
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', function () {
+                        const idx = axisOrder.indexOf(currentAxisKey);
+                        const prevIdx = (idx - 1 + axisOrder.length) % axisOrder.length;
+                        selectAxisPart(axisOrder[prevIdx], false);
+                    });
+                }
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', function () {
+                        const idx = axisOrder.indexOf(currentAxisKey);
+                        const nextIdx = (idx + 1) % axisOrder.length;
+                        selectAxisPart(axisOrder[nextIdx], false);
+                    });
+                }
+
+                // 7 Vedic Meters Buttons
+                document.querySelectorAll('.meter-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const mIdx = parseInt(btn.getAttribute('data-meter'), 10);
+                        if (!isNaN(mIdx)) selectMeter(mIdx);
+                    });
+                });
+
+                // Sundial Slider, Sync & Preset Buttons
+                const slider = document.getElementById('sunTimeSlider');
+                if (slider) {
+                    updateSundial(parseInt(slider.value, 10));
+                    slider.addEventListener('input', function (e) {
+                        updateSundial(parseInt(e.target.value, 10));
+                    });
+                    slider.addEventListener('change', function (e) {
+                        updateSundial(parseInt(e.target.value, 10));
+                    });
+                }
+
+                const syncBtn = document.getElementById('syncTimeBtn');
+                if (syncBtn) {
+                    syncBtn.addEventListener('click', syncCurrentTime);
+                }
+
+                document.querySelectorAll('.sundial-preset-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const mins = parseInt(btn.getAttribute('data-minutes'), 10);
+                        if (!isNaN(mins)) {
+                            if (slider) slider.value = mins;
+                            updateSundial(mins);
+                        }
+                    });
+                });
+
+                // Sculpture Filter Buttons
+                document.querySelectorAll('.sculp-filter').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const cat = btn.getAttribute('data-filter');
+                        if (cat) filterSculptures(cat);
+                    });
+                });
+
+                // Conservation Timeline Buttons
+                document.querySelectorAll('.timeline-era-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const era = btn.getAttribute('data-era');
+                        if (era) selectTimelineEra(era);
+                    });
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
